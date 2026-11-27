@@ -1,11 +1,10 @@
-(https://github.com/user-attachments/files/35528914/README.md)
 # Nicolas Cortes Parra · Portafolio de Ingeniería Electrónica
 
 Estudiante de sexto semestre de **Ingeniería Electrónica** en la **Universidad Surcolombiana** (Neiva, Huila).
 
 Este es mi portafolio académico. Empieza en **Análoga III**, el punto de partida de mi camino profesional como ingeniero. Aquí están los informes, los pósteres y los archivos de diseño de cada proyecto.
 
-🌐 **Página del portafolio:** `https://TU-USUARIO.github.io` *(cambia TU-USUARIO por tu usuario de GitHub)*
+🌐 **Página del portafolio:** `https://Nicolas_Cortes.github.io` *(cambia TU-USUARIO por tu usuario de GitHub)*
 
 ![PCB final del Proyecto 5](assets/img/p5-3d-top.jpg)
 
