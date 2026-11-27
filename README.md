@@ -4,7 +4,7 @@ Estudiante de sexto semestre de **Ingeniería Electrónica** en la **Universidad
 
 Este es mi portafolio académico. Empieza en **Análoga III**, el punto de partida de mi camino profesional como ingeniero. Aquí están los informes, los pósteres y los archivos de diseño de cada proyecto.
 
-🌐 **Página del portafolio:** `https://Nicolas_Cortes.github.io` 
+🌐 **Página del portafolio:** https://nicolas230407.github.io
 
 ![PCB final del Proyecto 5](assets/img/p5-3d-top.jpg)
 
@@ -26,9 +26,10 @@ Este es mi portafolio académico. Empieza en **Análoga III**, el punto de parti
 - **Proceso de ingeniería:** Customer Discovery, Lean Startup, requisitos medibles, matrices de decisión, análisis de costos, informes técnicos y pósteres.
 
 ## Equipo
-Cada proyecto del 1 al 6 los desarrollé con Valentina Triviño Jaimes, Juan David Hernández, Carlos Julio Bonilla Vargas y Santiago Gómez Gómez. Se llevaron a cabo en procesos de semanas verificando, anotando cada resultado que obteniamos y cada decisión tomada para la realización de las siguientes fases.
+
+Los proyectos 2 a 6 los desarrollé con Valentina Triviño Jaimes, Juan David Hernández, Carlos Julio Bonilla Vargas y Santiago Gómez Gómez, con la orientación del Ing. Julián Adolfo Ramírez Gutiérrez.
 
 ## Contacto
 
-- Correo: *(nicolass.personal23@gmail.com)*
-
+- Correo: *(agrega tu correo)*
+- LinkedIn: *(agrega tu enlace)*
