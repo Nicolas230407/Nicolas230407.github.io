@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolas Cortes Parra · Portafolio</title>
+<meta name="description" content="Portafolio académico de Nicolas Cortes Parra, estudiante de Ingeniería Electrónica de la Universidad Surcolombiana: proyectos de Análoga III.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro y técnico, como el expediente de un ingeniero joven que muestra evidencia, no adjetivos.
+   IDEA: la página se comporta como una PCB: máscara verde, pistas de cobre, serigrafía blanca.
+   PICTURE: una pista de cobre que recorre los seis proyectos como pads numerados, junto al render 3D real de la placa final.
+   COLOUR and TYPE: verde máscara #0f3b2c dominante, papel blanco de soporte, cobre #d9a441 como acento; Space Grotesk + Inter.
+   LAYOUT: banda verde a todo lo ancho arriba, luego un proyecto por banda con imagen y datos, habilidades y contacto al final. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1712);--ink:light-dark(#13201b,#e6efe9);--mute:light-dark(#53625b,#9fb2a8);
+ --line:light-dark(#dfe6e2,#21352c);--soft:light-dark(#f3f6f4,#10211a);
+ --mask:#0f3b2c;--mask2:#0b2f23;--cu:#d9a441;--cu-ink:light-dark(#8a5a12,#e3b45c);--silk:#f4f7f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+
+/* navegación */
+nav{position:sticky;top:0;z-index:5;background:var(--mask2);color:var(--silk);border-bottom:1px solid #1e5a43}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:17px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--cu)}
+
+/* portada */
+.hero{background:var(--mask);color:var(--silk);background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:18px 18px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.01em}
+.hero .who{font-size:clamp(17px,1.8vw,19px);margin:16px 0 10px;color:#cfe0d7}
+.hero .who strong{color:var(--silk)}
+.hero p.lead{max-width:56ch;color:#b9cec3;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.cu{background:var(--cu);color:#1b1404}.btn.ghost{border:1.5px solid #ffffff55;color:var(--silk)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.board{position:relative;border-radius:12px;overflow:hidden;background:#0a2a1f;box-shadow:0 24px 50px #0006;aspect-ratio:4/3}
+.board img{width:100%;height:100%;object-fit:cover}
+.board figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;font-size:13px;color:#e8f0ec;background:linear-gradient(transparent,#000a)}
+.trace{margin-top:clamp(28px,4vw,48px)}
+.trace svg{width:100%;height:auto;display:block;overflow:visible}
+.trace a{text-decoration:none}
+.trace text{font-family:"Space Grotesk",sans-serif;fill:var(--silk)}
+.trace .pad:hover circle.o,.trace .pad:focus circle.o{stroke:#fff}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.trace .flow{stroke-dasharray:6 14;animation:flow 2.4s linear infinite}
+
+/* cifras */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:22px max(2vw,14px);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(26px,3.4vw,36px)/1.1 "Space Grotesk",sans-serif;color:var(--cu-ink)}
+.stats span{font-size:14px;color:var(--mute)}
+
+/* sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px)}
+.about h2,.sec-h h2{font-size:clamp(30px,3.6vw,42px)}
+.about p{margin:0 0 14px;max-width:66ch}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:28px}
+.sec-h p{margin:0;color:var(--mute);max-width:52ch}
+
+/* proyectos */
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line);align-items:start}
+.proj:nth-of-type(even) .media{order:2}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--cu-ink);font-weight:600;margin-bottom:10px}
+.tag i{width:26px;height:26px;border-radius:50%;background:var(--cu);color:#1b1404;font:700 13px/26px "Space Grotesk",sans-serif;text-align:center;font-style:normal}
+.proj h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.proj p{margin:0 0 12px;max-width:62ch}
+.proj ul{margin:0 0 14px;padding-left:20px}
+.proj li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chips span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
+.links a:hover{border-color:var(--cu)}
+.media{display:grid;gap:10px}
+.media .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.shot{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.white{background:#fff}.shot.white img{object-fit:contain;padding:10px}
+.shot.poster{aspect-ratio:4/3}.shot.poster img{object-position:top}
+.shot figcaption{font-size:13px;color:var(--mute);padding:8px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.h240{height:240px}.h300{height:300px}
+.placeholder{aspect-ratio:16/10;border-radius:10px;background:var(--mask);display:grid;place-items:center;overflow:hidden}
+.placeholder svg{width:82%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:light-dark(#137a4b,#5fd39a);font-weight:600}.no{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+
+/* habilidades y contacto */
+.skills{background:var(--soft)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.sk h3{font-size:19px;margin-bottom:10px}
+.sk ul{margin:0;padding-left:18px}.sk li{margin:3px 0}
+.contact{background:var(--mask);color:var(--silk)}
+.contact h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:10px}
+.contact p{color:#b9cec3;max-width:60ch}
+footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw,16px)}
+
+@media(max-width:860px){.hero .grid,.about,.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .media{order:0}.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sk{grid-template-columns:minmax(0,1fr)}.h300{height:220px}.h240{height:200px}.trace{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Nicolas Cortes Parra</b>
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#habilidades">Habilidades</a>
+  <a href="#contacto">Contacto</a>
+</div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h1>Nicolas Cortes Parra</h1>
+        <p class="who"><strong>Estudiante de Ingeniería Electrónica</strong> · sexto semestre · Universidad Surcolombiana, Neiva</p>
+        <p class="lead">Este es mi portafolio académico. Empieza en Análoga III, donde pasamos de un DAC con PSoC a diseñar una fuente para protoboard: la investigamos con usuarios, la montamos, la medimos y la llevamos hasta archivos listos para fabricación industrial.</p>
+        <div class="btns">
+          <a class="btn cu" href="#proyectos">Ver proyectos</a>
+          <a class="btn ghost" href="#contacto">Contacto</a>
+        </div>
+      </div>
+      <figure class="board" style="margin:0">
+        <img src="assets/img/p5-3d-top.jpg" alt="Render 3D en KiCad de la PCB final de la fuente para protoboard, con componentes SMD, regulador LM317 y conector de 12 V">
+        <figcaption>PCB final del Proyecto 5 · render 3D en KiCad · 60 × 45 mm</figcaption>
+      </figure>
+    </div>
+
+    <div class="trace" aria-label="Recorrido de los seis proyectos">
+      <svg viewBox="0 0 1180 120" role="img">
+        <title>Los seis proyectos conectados por una pista de cobre</title>
+        <path d="M70 60 H1110" stroke="#d9a44155" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path class="flow" d="M70 60 H1110" stroke="#f1c36d" stroke-width="3" fill="none"/>
+        <g id="pads"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="stats" aria-label="Cifras del semestre">
+  <div><b>6</b><span>proyectos en Análoga III</span></div>
+  <div><b>0 errores</b><span>en ERC y DRC de la PCB final</span></div>
+  <div><b>3,1 → 3,31 V</b><span>salida de 3,3 V corregida dentro de ±5 %</span></div>
+  <div><b>20 SMD</b><span>componentes en la placa para ensamblaje industrial</span></div>
+</section>
+
+<section id="sobre-mi" class="band"><div class="wrap about">
+  <h2>Sobre mí</h2>
+  <div>
+    <p>Soy estudiante de sexto semestre de Ingeniería Electrónica en la Universidad Surcolombiana. Aquí reúno los proyectos de la materia Análoga III, el punto de partida de mi camino profesional como ingeniero.</p>
+    <p>Este semestre aprendí a trabajar como se trabaja fuera del aula: partir de un problema real, hablar con los usuarios, decidir con criterios y datos, diseñar en KiCad, medir y aceptar cuando un resultado no cumple, para corregirlo en la siguiente versión. Los proyectos 2 a 6 los desarrollé en equipo con Valentina Triviño, Juan David Hernández, Carlos Julio Bonilla y Santiago Gómez, bajo la orientación del Ing. Julián Adolfo Ramírez.</p>
+  </div>
+</div></section>
+
+<section id="proyectos" class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2>Proyectos</h2>
+    <p>De la idea a la fabricación: cada proyecto retoma el anterior. Los informes completos y los archivos de diseño están enlazados en cada uno.</p>
+  </div>
+
+  <article class="proj" id="p1">
+    <div class="media">
+      <div class="placeholder" aria-hidden="true">
+        <svg viewBox="0 0 400 260"><g fill="none" stroke="#d9a441" stroke-width="4">
+          <path d="M30 220 H90 V180 H150 V140 H210 V100 H270 V60 H330 V30 H370"/></g>
+          <g fill="#f4f7f5" font-family="Space Grotesk,sans-serif" font-size="16">
+          <text x="30" y="250">código digital</text><text x="300" y="250">tensión</text></g>
+          <path d="M30 230 H380" stroke="#ffffff44" stroke-width="2"/><path d="M30 230 V20" stroke="#ffffff44" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="tag"><i>1</i>Proyecto 1 · Conversión digital–analógica</div>
+      <h3>DAC de tensión con PSoC</h3>
+      <p>Construimos un convertidor digital–analógico de tensión usando un PSoC: a partir de un valor digital, el sistema entrega un nivel de tensión analógica a la salida.</p>
+      <div class="chips"><span>PSoC</span><span>DAC</span><span>Electrónica mixta</span></div>
+      <div class="links"><a href="proyectos/01-dac-psoc/">Archivos del proyecto</a></div>
+    </div>
+  </article>
+
+  <article class="proj" id="p2">
+    <div class="media">
+      <figure class="shot white h300"><img src="assets/img/p2-esquematico.jpg" alt="Esquemático de la fuente con LM317, diodo de protección, jumpers JP1 a JP3 y salida con LED"></figure>
+      <figure class="shot white h240"><img src="assets/img/p2-bloques.jpg" alt="Diagrama de bloques de la fuente: adaptador de 12 V, protección, encendido, filtro, modo, LM317 y salidas"></figure>
+    </div>
+    <div>
+      <div class="tag"><i>2</i>Proyecto 2 · Concepción de una solución</div>
+      <h3>Fuente variable para protoboard: del problema al concepto</h3>
+      <p>Aplicamos Customer Discovery, el ciclo crear–medir–aprender de Lean Startup y los cuatro gates del diseño en ingeniería. Tras descartar dos ideas que partían de soluciones y no de problemas, llegamos a uno concreto: en el laboratorio faltan fuentes cuando varios grupos trabajan a la vez, y en casa no hay con qué terminar las prácticas.</p>
+      <ul>
+        <li>Encuesta a estudiantes y conversaciones con compañeros, un monitor y el ingeniero.</li>
+        <li>Matriz de decisión ponderada entre tres formas de regular: ganó el LM317 con jumpers.</li>
+        <li>Concepto: adaptador de 12 V, salidas de 3,3 V, 5 V y 9 V y una salida directa de unos 12 V, con 11 requisitos medibles.</li>
+      </ul>
+      <table><thead><tr><th>Alternativa de regulación</th><th class="n">Puntaje</th></tr></thead><tbody>
+        <tr><td>LM317 con jumpers (elegida)</td><td class="n ok">80 %</td></tr>
+        <tr><td>LM317 con potenciómetro</td><td class="n">68 %</td></tr>
+        <tr><td>Módulo reductor (buck)</td><td class="n">61 %</td></tr>
+      </tbody></table>
+      <div class="chips"><span>Customer Discovery</span><span>Lean Startup</span><span>LM317</span><span>Matriz de decisión</span><span>Multisim</span></div>
+      <div class="links"><a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf">Informe (PDF)</a><a href="proyectos/02-concepcion-fuente/">Ficha del proyecto</a></div>
+    </div>
+  </article>
+
+  <article class="proj" id="p3">
+    <div class="media">
+      <figure class="shot poster"><a href="assets/img/p3-poster.jpg"><img src="assets/img/p3-poster.jpg" alt="Mini póster: Un laboratorio de electrónica en tu mochila"></a><figcaption>Toca la imagen para ver el póster completo</figcaption></figure>
+    </div>
+    <div>
+      <div class="tag"><i>3</i>Proyecto 3 · Mini póster</div>
+      <h3>Un laboratorio de electrónica en tu mochila</h3>
+      <p>Un póster que resume la exploración con usuarios y la necesidad priorizada: los estudiantes necesitan alimentar y medir sus circuitos fuera del laboratorio.</p>
+      <table><thead><tr><th>Hallazgo de la encuesta</th><th class="n">Estudiantes</th></tr></thead><tbody>
+        <tr><td>Consideran que los equipos no alcanzan</td><td class="n">5 de 7</td></tr>
+        <tr><td>El tiempo de clase no alcanza (o no siempre)</td><td class="n">5 de 7</td></tr>
+        <tr><td>No pueden completar la práctica desde casa</td><td class="n">6 de 7</td></tr>
+      </tbody></table>
+      <p>La propuesta: una fuente con LM317 / LM337 y un multímetro DC basado en el ADC del PSoC 5LP, con hipótesis por contrastar sobre cobertura de prácticas y costo.</p>
+      <div class="chips"><span>Investigación con usuarios</span><span>Comunicación técnica</span><span>Póster académico</span></div>
+      <div class="links"><a href="proyectos/03-poster-laboratorio-mochila/Poster_Proyecto_3.pdf">Póster (PDF)</a></div>
+    </div>
+  </article>
+
+  <article class="proj" id="p4">
+    <div class="media">
+      <figure class="shot"><img src="assets/img/p4-pcb.jpg" alt="PCB del producto mínimo viable en KiCad, de una cara, con LM317, jumpers y salidas"><figcaption>PCB del PMV en KiCad, una cara, pensada para fresado CNC</figcaption></figure>
+      <div class="duo">
+        <figure class="shot h240"><img src="assets/img/p4-prueba.jpg" alt="Primera prueba del circuito en protoboard midiendo con multímetro UT61E+"></figure>
+        <figure class="shot h240"><img src="assets/img/p4-carcasa.jpg" alt="Circuito montado en protoboard dentro de una carcasa impresa en 3D"></figure>
+      </div>
+    </div>
+    <div>
+      <div class="tag"><i>4</i>Proyecto 4 · Producto mínimo viable</div>
+      <h3>Del concepto al PMV</h3>
+      <p>Llevamos el concepto a un producto mínimo viable: esquemático y PCB en KiCad, simulación en Multisim, montaje en protoboard, carcasa impresa en 3D y medición con un multímetro UT61E+. La placa pasó por cinco versiones hasta quedar compacta y con todas las pistas en una sola cara.</p>
+      <table><thead><tr><th>Salida</th><th class="n">Calculado</th><th class="n">Medido</th><th>±5 %</th></tr></thead><tbody>
+        <tr><td>3,3 V</td><td class="n">3,19 V</td><td class="n">3,1 V</td><td class="no">No cumple</td></tr>
+        <tr><td>5 V</td><td class="n">5,04 V</td><td class="n">5,0 V</td><td class="ok">Cumple</td></tr>
+        <tr><td>9 V</td><td class="n">9,08 V</td><td class="n">8,9 V</td><td class="ok">Cumple</td></tr>
+        <tr><td>Directa</td><td class="n">11,3 V</td><td class="n">11,3 V</td><td class="ok">≥ 11 V</td></tr>
+      </tbody></table>
+      <p>La salida de 3,3 V quedó fuera de tolerancia. La causa estaba en la red de ajuste del LM317 (39 Ω + 330 Ω), y el cálculo mostró que con 62 Ω + 330 Ω sube a 3,31 V. También bajamos la corriente de los LED de unos 26 mA a 9 mA cambiando su resistencia de 360 Ω a 1 kΩ.</p>
+      <div class="chips"><span>KiCad</span><span>Multisim</span><span>Diseño PCB una cara</span><span>Fresado CNC</span><span>Impresión 3D</span><span>Medición</span></div>
+      <div class="links"><a href="proyectos/04-pmv-fuente-protoboard/Informe_Proyecto_4.pdf">Informe (PDF)</a><a href="proyectos/04-pmv-fuente-protoboard/">Ficha del proyecto</a></div>
+    </div>
+  </article>
+
+  <article class="proj" id="p5">
+    <div class="media">
+      <figure class="shot h300"><img src="assets/img/p5-3d-iso.jpg" alt="Vista 3D isométrica de la PCB industrial con conectores y componentes SMD"><figcaption>Vista 3D de la placa industrial en KiCad</figcaption></figure>
+      <figure class="shot h300"><img src="assets/img/p5-ruteo.jpg" alt="Enrutamiento de la PCB en la capa superior con plano de tierra"><figcaption>Enrutamiento en una sola capa, sin vías</figcaption></figure>
+    </div>
+    <div>
+      <div class="tag"><i>5</i>Proyecto 5 · Fabricación industrial</div>
+      <h3>Del PMV a la fabricación industrial</h3>
+      <p>Rediseñamos la fuente para fabricarla y ensamblarla en JLCPCB: migramos a componentes SMD, corregimos la salida de 3,3 V, agregamos el diodo de protección D5 y los puntos de prueba VIN, VOUT y GND, y generamos todo el paquete de fabricación.</p>
+      <table><thead><tr><th>Verificación</th><th class="n">Inicio</th><th class="n">Final</th></tr></thead><tbody>
+        <tr><td>Errores ERC</td><td class="n">2</td><td class="n ok">0</td></tr>
+        <tr><td>Conexiones pendientes en la PCB</td><td class="n">45</td><td class="n ok">0</td></tr>
+        <tr><td>Errores y avisos DRC</td><td class="n">—</td><td class="n ok">0 / 0</td></tr>
+      </tbody></table>
+      <ul>
+        <li>PCB FR-4 de 60 × 45 mm, 20 SMD + 6 THT solo para conectores, ruteo en F.Cu y plano GND.</li>
+        <li>Gerber, perforación, BOM y CPL generados en KiCad, revisados en GerbView y aceptados por JLCPCB.</li>
+        <li>Análisis de costo honesto: la cotización dio USD 73,14 frente a un límite de USD 20. El 67 % venía de la configuración del ensamblaje y la carga de alimentadores, y dejamos propuestas concretas para bajarlo.</li>
+      </ul>
+      <div class="chips"><span>KiCad</span><span>SMD</span><span>ERC / DRC</span><span>Gerber · BOM · CPL</span><span>JLCPCB</span><span>Análisis de costos</span></div>
+      <div class="links"><a href="proyectos/05-fabricacion-industrial/Informe_Proyecto_5.pdf">Informe (PDF)</a><a href="proyectos/05-fabricacion-industrial/">Archivos KiCad y de fabricación</a></div>
+    </div>
+  </article>
+
+  <article class="proj" id="p6">
+    <div class="media">
+      <figure class="shot poster"><a href="assets/img/p6-poster.jpg"><img src="assets/img/p6-poster.jpg" alt="Póster: Diseño de fuente variable portátil, síntesis de los proyectos 4 y 5"></a><figcaption>Toca la imagen para ver el póster completo</figcaption></figure>
+    </div>
+    <div>
+      <div class="tag"><i>6</i>Proyecto 6 · Póster de síntesis</div>
+      <h3>Diseño de fuente variable portátil</h3>
+      <p>El póster final cuenta todo el recorrido con el ciclo de Lean Startup: el problema, las cuatro versiones del esquemático (A a D) y por qué pasamos de una a otra, el PMV y la comparación entre la versión de protoboard y la versión industrial.</p>
+      <table><thead><tr><th>Aspecto</th><th>Proyecto 4</th><th>Proyecto 5</th></tr></thead><tbody>
+        <tr><td>Montaje</td><td>Principalmente THT</td><td>20 SMD + 6 THT</td></tr>
+        <tr><td>Fabricación</td><td>Fresado CNC</td><td>Industrial (JLCPCB)</td></tr>
+        <tr><td>Salida de 3,3 V</td><td>3,19 V (medido 3,1 V)</td><td>3,31 V teórico</td></tr>
+        <tr><td>Protección del regulador</td><td>Pendiente</td><td>Diodo D5</td></tr>
+      </tbody></table>
+      <p class="note">Lo que aprendimos: el mejor diseño fue el que cumplió todos los requisitos sin cambiar la idea del PMV.</p>
+      <div class="links"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Póster (PDF)</a></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="habilidades" class="band skills"><div class="wrap">
+  <div class="sec-h"><h2>Habilidades</h2><p>Lo que usé y practiqué en estos proyectos.</p></div>
+  <div class="sk">
+    <div><h3>Diseño electrónico</h3><ul><li>Reguladores lineales (LM317): cálculo de la red de ajuste, disipación y tolerancias</li><li>Esquemáticos y PCB en KiCad, de una cara y SMD</li><li>Verificación ERC y DRC</li><li>Conversión digital–analógica con PSoC</li></ul></div>
+    <div><h3>Fabricación y pruebas</h3><ul><li>Gerber, perforación, BOM y CPL para JLCPCB</li><li>Diseño para fresado CNC</li><li>Simulación en Multisim</li><li>Montaje en protoboard y medición con multímetro</li><li>Carcasas con impresión 3D</li></ul></div>
+    <div><h3>Proceso de ingeniería</h3><ul><li>Customer Discovery y Lean Startup</li><li>Requisitos medibles y matrices de decisión</li><li>Análisis de costos de fabricación</li><li>Informes técnicos y pósteres académicos</li><li>Trabajo en equipo</li></ul></div>
+  </div>
+</div></section>
+
+<section id="contacto" class="band contact"><div class="wrap">
+  <h2>Contacto</h2>
+  <p>¿Te interesa mi trabajo o quieres conversar sobre algún proyecto? Escríbeme.</p>
+  <div class="btns" id="contact-links"></div>
+</div></section>
+
+<footer><div class="wrap">Nicolas Cortes Parra · Ingeniería Electrónica · Universidad Surcolombiana · 2026</div></footer>
+
+<script>
+{
+  // Escribe aquí tus datos de contacto. Los que dejes vacíos no se muestran.
+  const CONTACTO = {
+    correo: "",      // ej.: "nombre@usco.edu.co"
+    linkedin: "",    // ej.: "https://www.linkedin.com/in/tu-usuario"
+    github: ""       // ej.: "https://github.com/tu-usuario"
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const box = document.getElementById("contact-links");
+  const items = [];
+  if (CONTACTO.correo) items.push(`<a class="btn cu" href="mailto:${esc(CONTACTO.correo)}">${esc(CONTACTO.correo)}</a>`);
+  if (CONTACTO.linkedin) items.push(`<a class="btn ghost" href="${esc(CONTACTO.linkedin)}">LinkedIn</a>`);
+  if (CONTACTO.github) items.push(`<a class="btn ghost" href="${esc(CONTACTO.github)}">GitHub</a>`);
+  box.innerHTML = items.length ? items.join("") : `<a class="btn ghost" href="#proyectos">Volver a los proyectos</a>`;
+
+  const pads = [["P1","DAC con PSoC"],["P2","Concepción"],["P3","Mini póster"],["P4","PMV"],["P5","Industrial"],["P6","Póster final"]];
+  const g = document.getElementById("pads");
+  const step = 1040 / (pads.length - 1);
+  g.innerHTML = pads.map(([n,t],i) => {
+    const x = 70 + i*step;
+    return `<a class="pad" href="#p${i+1}" aria-label="${n}: ${t}"><g>
+      <circle class="o" cx="${x}" cy="60" r="22" fill="#d9a441" stroke="#0f3b2c" stroke-width="3"/>
+      <circle cx="${x}" cy="60" r="8" fill="#0b2f23"/>
+      <text x="${x}" y="22" text-anchor="middle" font-size="18" font-weight="700">${n}</text>
+      <text class="lbl" x="${x}" y="112" text-anchor="middle" font-size="16" opacity=".8">${t}</text></g></a>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
