@@ -31,5 +31,5 @@ Todos los proyectos los desarrollé con Valentina Triviño Jaimes, Juan David He
 
 ## Contacto
 
-- Correo: *(agrega tu correo)*
+- Gmail: nicolass.personal23@gmail.com
 - LinkedIn: *(agrega tu enlace)*

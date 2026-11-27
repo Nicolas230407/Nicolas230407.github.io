@@ -39,6 +39,8 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--cu)}
 /* portada */
 .hero{background:var(--mask);color:var(--silk);background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:18px 18px}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.me{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px)}
+.avatar{width:clamp(88px,11vw,132px);height:clamp(88px,11vw,132px);border-radius:50%;object-fit:cover;flex:none;border:4px solid var(--cu);box-shadow:0 10px 24px #0005}
 .hero h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.01em}
 .hero .who{font-size:clamp(17px,1.8vw,19px);margin:16px 0 10px;color:#cfe0d7}
 .hero .who strong{color:var(--silk)}
@@ -59,7 +61,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--cu)}
 .trace .flow{stroke-dasharray:6 14;animation:flow 2.4s linear infinite}
 
 /* cifras */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats{display:flex;justify-content:center;text-align:center;border-bottom:1px solid var(--line)}
 .stats div{padding:22px max(2vw,14px);border-right:1px solid var(--line)}
 .stats div:last-child{border-right:0}
 .stats b{display:block;font:700 clamp(26px,3.4vw,36px)/1.1 "Space Grotesk",sans-serif;color:var(--cu-ink)}
@@ -114,7 +116,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw,16px)}
 
 @media(max-width:860px){.hero .grid,.about,.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .media{order:0}.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sk{grid-template-columns:minmax(0,1fr)}.h300{height:220px}.h240{height:200px}.trace{display:none}}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}.h300{height:220px}.h240{height:200px}.trace{display:none}}
 </style>
 </head>
 <body>
@@ -131,7 +133,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
   <div class="wrap">
     <div class="grid">
       <div>
-        <h1>Nicolas Cortes Parra</h1>
+        <div class="me"><img class="avatar" src="assets/img/foto-nicolas.jpg" alt="Foto de Nicolas Cortes Parra" width="132" height="132"><h1>Nicolas Cortes Parra</h1></div>
         <p class="who"><strong>Estudiante de Ingeniería Electrónica</strong> · sexto semestre · Universidad Surcolombiana, Neiva</p>
         <p class="lead">Este es mi portafolio académico. Empieza en Análoga III, donde pasamos de un DAC con PSoC a diseñar una fuente para protoboard: la investigamos con usuarios, la montamos, la medimos y la llevamos hasta archivos listos para fabricación industrial.</p>
         <div class="btns">
@@ -158,9 +160,6 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 
 <section class="stats" aria-label="Cifras del semestre">
   <div><b>6</b><span>proyectos en Análoga III</span></div>
-  <div><b>0 errores</b><span>en ERC y DRC de la PCB final</span></div>
-  <div><b>3,1 → 3,31 V</b><span>salida de 3,3 V corregida dentro de ±5 %</span></div>
-  <div><b>20 SMD</b><span>componentes en la placa para ensamblaje industrial</span></div>
 </section>
 
 <section id="sobre-mi" class="band"><div class="wrap about">
@@ -333,14 +332,14 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 {
   // Escribe aquí tus datos de contacto. Los que dejes vacíos no se muestran.
   const CONTACTO = {
-    correo: "",      // ej.: "nombre@usco.edu.co"
+    correo: "nicolass.personal23@gmail.com",
     linkedin: "",    // ej.: "https://www.linkedin.com/in/tu-usuario"
     github: ""       // ej.: "https://github.com/tu-usuario"
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const box = document.getElementById("contact-links");
   const items = [];
-  if (CONTACTO.correo) items.push(`<a class="btn cu" href="mailto:${esc(CONTACTO.correo)}">${esc(CONTACTO.correo)}</a>`);
+  if (CONTACTO.correo) items.push(`<a class="btn cu" href="mailto:${esc(CONTACTO.correo)}">Gmail: ${esc(CONTACTO.correo)}</a>`);
   if (CONTACTO.linkedin) items.push(`<a class="btn ghost" href="${esc(CONTACTO.linkedin)}">LinkedIn</a>`);
   if (CONTACTO.github) items.push(`<a class="btn ghost" href="${esc(CONTACTO.github)}">GitHub</a>`);
   box.innerHTML = items.length ? items.join("") : `<a class="btn ghost" href="#proyectos">Volver a los proyectos</a>`;
