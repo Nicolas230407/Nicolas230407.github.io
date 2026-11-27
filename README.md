@@ -12,7 +12,7 @@ Este es mi portafolio académico. Empieza en **Análoga III**, el punto de parti
 
 | # | Proyecto | Qué se hizo | Evidencia |
 |---|----------|-------------|-----------|
-| 1 | [DAC de tensión con PSoC](proyectos/01-dac-psoc/) | Convertidor digital–analógico de tensión con PSoC | Archivos del proyecto |
+| 1 | [Caracterización del VDAC8 de la PSoC 5LP](proyectos/01-dac-psoc/) | Relación código–tensión, efecto de la carga y resistencia de salida | Informe PDF + LaTeX |
 | 2 | [Concepción de la fuente para protoboard](proyectos/02-concepcion-fuente/) | Customer Discovery, Lean Startup, matriz de decisión y requisitos | Informe PDF |
 | 3 | [Un laboratorio de electrónica en tu mochila](proyectos/03-poster-laboratorio-mochila/) | Mini póster con la investigación de usuarios | Póster PDF |
 | 4 | [Del concepto al PMV](proyectos/04-pmv-fuente-protoboard/) | Esquemático y PCB en KiCad, montaje, carcasa 3D y mediciones | Informe PDF + PCB |
@@ -21,13 +21,13 @@ Este es mi portafolio académico. Empieza en **Análoga III**, el punto de parti
 
 ## Habilidades
 
-- **Diseño electrónico:** reguladores lineales (LM317), esquemáticos y PCB en KiCad, verificación ERC/DRC, conversión digital–analógica con PSoC.
+- **Diseño electrónico:** reguladores lineales (LM317), esquemáticos y PCB en KiCad, verificación ERC/DRC, caracterización de un DAC en PSoC 5LP con PSoC Creator.
 - **Fabricación y pruebas:** Gerber, perforación, BOM y CPL para JLCPCB, diseño para fresado CNC, simulación en Multisim, montaje y medición.
 - **Proceso de ingeniería:** Customer Discovery, Lean Startup, requisitos medibles, matrices de decisión, análisis de costos, informes técnicos y pósteres.
 
 ## Equipo
 
-Los proyectos 2 a 6 los desarrollé con Valentina Triviño Jaimes, Juan David Hernández, Carlos Julio Bonilla Vargas y Santiago Gómez Gómez, con la orientación del Ing. Julián Adolfo Ramírez Gutiérrez.
+Todos los proyectos los desarrollé con Valentina Triviño Jaimes, Juan David Hernández, Carlos Julio Bonilla Vargas y Santiago Gómez Gómez, con la orientación del Ing. Julián Adolfo Ramírez Gutiérrez.
 
 ## Contacto
 

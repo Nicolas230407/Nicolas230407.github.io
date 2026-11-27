@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+
+% Idioma y tipografía
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Matemáticas, tablas, figuras y diagramas
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{pgfplots}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.18}
+
+% Formato de párrafos
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65\baselineskip}
+
+% Datos del equipo
+\newcommand{\tituloexperimento}{Caracterización experimental del VDAC8 de la PSoC 5LP}
+\newcommand{\numequipo}{Grupo 3 --- DAC de tensión}
+\newcommand{\integrantes}{Juan David Hernández Londoño\\Valentina Triviño Jaimes\\Nicolas Cortes Parra\\Carlos Julio Bonilla Vargas\\Santiago Gomez Gomez}
+\newcommand{\curso}{Proyecto 1 --- Exploración analógica con PSoC 5LP}
+\newcommand{\docente}{Julian Adolfo Ramirez Gutierrez}
+
+% Contadores independientes para figuras y gráficas
+\newcounter{grafica}
+\newcommand{\grafica}[4][0.82\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1]{figuras/#2}
+    \refstepcounter{grafica}\label{#4}
+    \parbox{0.90\textwidth}{\centering\textbf{Gráfica \thegrafica.} #3}
+  \end{figure}%
+}
+
+\title{\tituloexperimento\\[0.4em]
+       \large Exploración analógica con PSoC 5LP}
+\author{\numequipo\\\integrantes}
+\date{\curso\\Docente: \docente\\2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+En este capítulo se presenta la caracterización experimental del Voltage DAC de 8 bits (VDAC8) de la tarjeta PSoC 5LP CY8CKIT-059. Se estudió la relación entre el código digital aplicado y la tensión de salida en el rango de 0 a 4.080 V, y se evaluó el efecto de diferentes resistencias de carga sobre la salida. A partir de diez mediciones se obtuvo una diferencia absoluta promedio de 18.2 mV y un error absoluto máximo de 30 mV respecto al modelo ideal. Para $D=128$, la prueba de carga permitió estimar experimentalmente una resistencia de salida de aproximadamente $17.1\,\mathrm{k}\Omega$ mediante un modelo equivalente de Thévenin. Los resultados permiten reproducir y analizar el comportamiento estático del VDAC8 bajo las condiciones del montaje utilizado.
+\end{abstract}
+
+\section{Pregunta del experimento}
+
+¿Cómo se comporta experimentalmente el VDAC8 de la PSoC 5LP al variar el código digital de entrada, y cómo influye la carga conectada a su salida en la tensión analógica obtenida?
+
+El propósito de esta práctica fue explorar el funcionamiento del Voltage DAC de 8 bits (VDAC8) disponible en la tarjeta PSoC 5LP, verificando experimentalmente la relación entre el código digital aplicado y la tensión analógica de salida. Además de comprobar el funcionamiento básico del DAC, se buscó analizar algunas características que pueden observarse con los instrumentos disponibles en el laboratorio, particularmente el comportamiento de la salida frente a diferentes cargas resistivas.
+
+\section{Recurso analógico utilizado}
+
+Un DAC (Digital-to-Analog Converter, conversor digital-analógico) es un recurso que permite convertir un valor digital en una magnitud analógica. En este caso, el VDAC8 convierte un código digital de 8 bits en una tensión de salida.
+
+Al utilizar 8 bits se tienen:
+\begin{equation}
+2^8=256
+\end{equation}
+niveles posibles, correspondientes a los códigos digitales $D=0,1,2,\ldots,255$.
+
+Para la configuración utilizada en este experimento, el VDAC8 trabaja en el rango de aproximadamente 0 a 4.08 V, con un incremento nominal de 16 mV/bit. El VDAC8 permite seleccionar dos rangos de tensión de salida:
+\begin{itemize}[leftmargin=*]
+    \item Rango de 1 V: 0--1.020 V, con una resolución nominal de 4 mV/bit.
+    \item Rango de 4 V: 0--4.080 V, con una resolución nominal de 16 mV/bit.
+\end{itemize}
+
+Para este experimento se seleccionó el rango de 4 V, que fue el utilizado en las diez mediciones y en las pruebas de carga. La tensión de salida se calcula mediante:
+\begin{equation}
+V_{OUT}=\frac{D}{256}\times4.096\,\mathrm{V}
+\end{equation}
+o, de manera equivalente,
+\begin{equation}
+V_{OUT}=D\times0.016\,\mathrm{V}
+\end{equation}
+donde $D$ corresponde al código digital de 8 bits y toma valores de 0 a 255.
+
+Por ejemplo, para un código de 128:
+\begin{equation}
+V_{OUT}=\frac{128}{256}\times4.096=2.048\,\mathrm{V}
+\end{equation}
+mientras que para el código máximo:
+\begin{equation}
+V_{OUT}=\frac{255}{256}\times4.096=4.080\,\mathrm{V}.
+\end{equation}
+
+Es importante distinguir entre los 4.096 V utilizados en la expresión teórica de escala completa y los 4.080 V obtenidos para el código máximo 255, ya que este último corresponde al valor real alcanzable con 255 pasos de 0.016 V.
+
+\subsection{Arquitectura general del DAC}
+
+De manera general, un DAC puede representarse mediante la siguiente cadena funcional:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figuras/figura1_dac.png}
+    \caption{Diagrama funcional general de un convertidor digital-analógico (DAC).}
+    \label{fig:arquitectura-general}
+\end{figure}
+
+En el VDAC8, esta representación se relaciona funcionalmente con el procesamiento del código mediante el Mirror DAC y el Current Scaler, una fuente de corriente de referencia y una red de salida. Existen diferentes arquitecturas para realizar esta conversión. Dependiendo del dispositivo, pueden utilizarse redes resistivas, fuentes de corriente, espejos de corriente, conmutadores de corriente u otras estructuras.
+
+Durante el desarrollo del proyecto se consultó también la documentación de un DAC convencional como referencia metodológica. Este dispositivo no fue utilizado experimentalmente; su función fue ayudar a comprender qué parámetros pueden emplearse para caracterizar un DAC y cómo se relacionan las estructuras internas con la salida analógica.
+
+\subsection{Arquitectura funcional del VDAC8}
+
+De acuerdo con la documentación del VDAC8, su funcionamiento puede entenderse mediante una arquitectura basada en fuentes de corriente, escalamiento y espejo de corriente, seguida de una red de salida que permite obtener la tensión analógica. La representación funcional simplificada puede organizarse de la siguiente manera:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figuras/figura2_vdac8.png}
+    \caption{Arquitectura funcional simplificada del VDAC8.}
+    \label{fig:arquitectura-vdac8}
+\end{figure}
+
+\subsection{Recursos DAC disponibles en la PSoC 5LP}
+
+La PSoC 5LP dispone de diferentes recursos relacionados con la generación de señales analógicas mediante DAC. Entre ellos se encuentran:
+\begin{itemize}[leftmargin=*]
+    \item Current DAC.
+    \item Dithered Voltage DAC.
+    \item Voltage DAC.
+    \item Waveform DAC.
+\end{itemize}
+
+Para este proyecto se seleccionó específicamente el Voltage DAC de 8 bits (VDAC8). Aunque durante el planteamiento inicial se consideró la posibilidad de estudiar conjuntamente los diferentes tipos de DAC disponibles, esto no fue necesario para cumplir el objetivo del experimento. Por esta razón, el trabajo se concentró únicamente en el VDAC8.
+
+\subsection{Parámetros seleccionados para la caracterización}
+
+Un DAC puede caracterizarse mediante diferentes parámetros, entre ellos la resolución, la característica de transferencia, el error de offset, el error de ganancia, la INL, la DNL, el tiempo de establecimiento, el ruido, el comportamiento dinámico y la resistencia de salida.
+
+Sin embargo, no todos estos parámetros pueden determinarse adecuadamente mediante este tipo de caracterización. Algunos requieren barridos más densos de códigos, procedimientos de cálculo específicos, condiciones de prueba controladas o mediciones en el dominio del tiempo. Por esta razón, se seleccionaron aquellos parámetros que podían ser observados y reproducidos con el montaje disponible. Los parámetros estudiados fueron:
+\begin{enumerate}[leftmargin=*]
+    \item Relación entre código digital y tensión de salida.
+    \item Diferencia entre tensión teórica y tensión medida.
+    \item Tensión mínima de salida.
+    \item Tensión máxima de salida.
+    \item Comportamiento de la salida al conectar diferentes resistencias de carga.
+    \item Estimación experimental de la resistencia de salida.
+\end{enumerate}
+
+No se realizó una caracterización completa de INL o DNL, ya que esto requeriría un barrido mucho más denso de códigos y una metodología específica de cálculo. Tampoco se realizó una caracterización de tiempo de establecimiento, glitch o comportamiento dinámico, porque estos parámetros requieren observar la respuesta temporal de la salida y aplicar procedimientos de medición específicos, mientras que el objetivo de este trabajo fue concentrarse en una caracterización estática y reproducible.
+
+\section{Materiales y componentes}
+
+Para realizar el experimento se utilizaron:
+\begin{itemize}[leftmargin=*]
+    \item Tarjeta PSoC 5LP CY8CKIT-059.
+    \item Computador con PSoC Creator.
+    \item Multímetro digital.
+    \item Resistencias para realizar las pruebas de carga: 20 k$\Omega$, 10 k$\Omega$, 4.7 k$\Omega$, 2.7 k$\Omega$ y 1 k$\Omega$.
+    \item Protoboard y cables de conexión, según el montaje empleado.
+\end{itemize}
+
+\section{Diagrama y montaje del experimento}
+
+La Figura~\ref{fig:circuito} presenta el diagrama general del circuito experimental empleado para caracterizar el VDAC8. La salida del componente, disponible en el puerto P3[0] (pin físico 29), se conecta simultáneamente al multímetro digital y, de manera opcional, a una resistencia de carga $R_L$ conectada a tierra para las pruebas descritas posteriormente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\textwidth]{figuras/figura3_circuito.png}
+    \caption{Diagrama del circuito experimental utilizado para la caracterización del VDAC8.}
+    \label{fig:circuito}
+\end{figure}
+
+\section{Configuración en PSoC Creator}
+
+En el archivo \texttt{TopDesign.cysch} se agregó el componente \texttt{VDAC8\_1} y se conectó su salida a la señal \texttt{Vout\_DAC}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figuras/figura4_topdesign.png}
+    \caption{Bloque \texttt{VDAC8\_1} agregado en \texttt{TopDesign.cysch} y conectado a \texttt{Vout\_DAC}.}
+    \label{fig:topdesign}
+\end{figure}
+
+Posteriormente, en \texttt{Design01.cydwr} se vinculó la señal \texttt{Vout\_DAC} al puerto P3[0], correspondiente al pin físico 29.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figuras/figura5_pin.png}
+    \caption{Asignación de \texttt{Vout\_DAC} al puerto P3[0], correspondiente al pin físico 29.}
+    \label{fig:pin}
+\end{figure}
+
+El componente utilizado fue un VDAC8, configurado con las características que se resumen en la Tabla~\ref{tab:configuracion}.
+
+\begin{table}[H]
+    \centering
+    \caption{Configuración utilizada del componente \texttt{VDAC8\_1}.}
+    \label{tab:configuracion}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.47\textwidth}}
+        \toprule
+        \textbf{Parámetro} & \textbf{Configuración utilizada} \\
+        \midrule
+        Componente & VDAC8 \\
+        Resolución nominal & 8 bits \\
+        Rango & 0--4.08 V \\
+        Escala & 16 mV/bit \\
+        Velocidad & Slow \\
+        Fuente de datos & CPU / Data Bus \\
+        Modo de Strobe & Register Write \\
+        Valor inicial de prueba & 1600 mV \\
+        Código inicial & 0x64 \\
+        Salida utilizada & P3[0] \\
+        Pin físico & 29 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Como valor de prueba inicial del componente se configuró 1600 mV, equivalente a $D=100$ (hexadecimal 0x64), antes de realizar las mediciones experimentales.
+
+En el cuadro de configuración del componente \texttt{VDAC8\_1} se confirmó el rango de 4 V (0--4.080 V, 16 mV/bit). Como valor de prueba se utilizó 1600 mV, correspondiente a $D=100$ (hexadecimal 64). La fuente de datos se configuró como CPU o DMA (Data Bus), con modo Register Write y velocidad Slow Speed.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figuras/figura6_configuracion.png}
+    \caption{Configuración del componente \texttt{VDAC8\_1} en el rango de 4.080 V y con $D=100$ (0x64).}
+    \label{fig:config-vdac}
+\end{figure}
+
+El rango alternativo de 0--1.020 V (4 mV/bit), la fuente DAC Bus, la velocidad High Speed y el modo External Strobe no fueron utilizados. La salida utilizada finalmente fue P3[0], pin físico 29.
+
+\subsection{Programa utilizado}
+
+Para modificar la salida del DAC se utilizó el valor digital correspondiente al código que se deseaba probar. Conceptualmente, la instrucción utilizada fue:
+\begin{equation}
+\texttt{VDAC8\_1\_SetValue(D)}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figuras/figura7_codigo.png}
+    \caption{Código utilizado en PSoC Creator para establecer el código digital del VDAC8.}
+    \label{fig:codigo}
+\end{figure}
+
+Durante las mediciones, el código $D$ se modificó mediante esta instrucción para obtener los diferentes niveles de tensión de salida.
+
+\section{Procedimiento}
+
+El procedimiento se realizó en dos etapas: primero se verificó el funcionamiento básico del VDAC8 y después se caracterizó su respuesta con diferentes códigos y cargas.
+
+\begin{enumerate}[leftmargin=*]
+    \item Crear el proyecto en PSoC Creator, agregar el componente \texttt{VDAC8\_1} y conectar su salida a \texttt{Vout\_DAC}.
+    \item Configurar el VDAC8 en el rango de 4 V (0--4.080 V, 16 mV/bit), con Slow Speed, CPU o DMA (Data Bus) y Register Write.
+    \item Asignar \texttt{Vout\_DAC} al puerto P3[0], correspondiente al pin físico 29.
+    \item Programar la tarjeta y utilizar \texttt{VDAC8\_1\_SetValue(D)} para establecer el código digital de prueba.
+    \item Verificar primero la respuesta de la salida con diferentes códigos. En esta etapa se realizaron diez mediciones iniciales.
+    \item Registrar para cada código el valor hexadecimal, la tensión teórica y la tensión medida con el multímetro.
+    \item Verificar específicamente la tensión mínima con $D=0$ y la tensión máxima con $D=255$.
+    \item Fijar $D=128$ y medir la tensión sin carga. Después conectar las resistencias de 20 k$\Omega$, 10 k$\Omega$, 4.7 k$\Omega$, 2.7 k$\Omega$ y 1 k$\Omega$ entre VOUT y tierra.
+    \item Registrar las tensiones de carga y utilizar estos valores para estimar experimentalmente la resistencia de salida mediante el modelo equivalente de Thévenin.
+\end{enumerate}
+
+\section{Resultados experimentales}
+
+\subsection{Relación entre código digital y tensión de salida}
+
+Se realizaron diez mediciones para diferentes valores del código digital. Los resultados se presentan en la Tabla~\ref{tab:mediciones}.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparación entre la tensión teórica y la tensión medida para diferentes códigos digitales.}
+    \label{tab:mediciones}
+    \begin{tabular}{rrrrr}
+        \toprule
+        \textbf{Código $D$} & \textbf{Hex.} & \textbf{$V$ teórica (V)} & \textbf{$V$ medida (V)} & \textbf{Error (V)} \\
+        \midrule
+        0   & 00 & 0.000 & 0.00 & 0.000 \\
+        32  & 20 & 0.512 & 0.52 & +0.008 \\
+        64  & 40 & 1.024 & 1.05 & +0.026 \\
+        96  & 60 & 1.536 & 1.56 & +0.024 \\
+        100 & 64 & 1.600 & 1.63 & +0.030 \\
+        128 & 80 & 2.048 & 2.07 & +0.022 \\
+        160 & A0 & 2.560 & 2.58 & +0.020 \\
+        192 & C0 & 3.072 & 3.08 & +0.008 \\
+        224 & E0 & 3.584 & 3.57 & -0.014 \\
+        255 & FF & 4.080 & 4.05 & -0.030 \\
+        \bottomrule
+    \end{tabular}
+    \\[-0.2em]
+    \parbox{0.90\textwidth}{\small\textit{Nota.} El error se calculó como $E=V_{\mathrm{medida}}-V_{\mathrm{teorica}}$.}
+\end{table}
+
+\subsection{Tensión mínima de salida}
+
+Para comprobar el límite inferior de la salida se utilizó $D=0$. El valor teórico esperado era $V_{OUT}=0$ V y la medición realizada fue $V_{OUT}=0.00$ V, tal como se observa en la Figura~\ref{fig:minimo}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.43\textwidth]{figuras/figura8_minimo.jpg}
+    \caption{Medición experimental de la tensión mínima de salida para $D=0$.}
+    \label{fig:minimo}
+\end{figure}
+
+Esta medición permite comprobar experimentalmente el punto de salida correspondiente al código mínimo.
+
+\subsection{Tensión máxima de salida}
+
+Para comprobar el límite superior se utilizó $D=255=0xFF$. El valor teórico era $V_{OUT}=4.080$ V. La medición específica realizada para esta prueba fue $V_{OUT}=4.054$ V. Por lo tanto, la diferencia respecto al valor teórico fue:
+\begin{equation}
+E=4.054-4.080=-0.026\,\mathrm{V},\qquad E=-26\,\mathrm{mV}.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.43\textwidth]{figuras/figura9_maximo.jpg}
+    \caption{Medición experimental de la tensión máxima de salida para $D=255$.}
+    \label{fig:maximo}
+\end{figure}
+
+Esta medición confirma que la salida alcanza un valor cercano al máximo esperado para la configuración utilizada.
+
+Para estudiar posteriormente el efecto de una carga resistiva se tomó como punto de referencia el código $D=128$. La tensión teórica era $V_{OUT}=2.048$ V, y la tensión medida sin una resistencia de carga adicional fue $V_{OC}=2.07$ V, es decir, una diferencia de 0.022 V (22 mV).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.43\textwidth]{figuras/figura10_sin_carga.jpg}
+    \caption{Medición de la tensión de salida sin carga para $D=128$.}
+    \label{fig:sin-carga}
+\end{figure}
+
+\subsection{Efecto de la resistencia de carga}
+
+Una de las características importantes observadas durante el experimento fue que la tensión de salida disminuyó al conectar resistencias de carga de menor valor. Para esta prueba se mantuvo constante $D=128$ y, por tanto, la tensión sin carga fue aproximadamente $V_{OC}=2.07$ V. Se conectaron diferentes resistencias entre la salida del VDAC8 y tierra, y los resultados se presentan en la Tabla~\ref{tab:carga}.
+
+\begin{table}[H]
+    \centering
+    \caption{Efecto de la resistencia de carga sobre la tensión de salida del VDAC8 para $D=128$.}
+    \label{tab:carga}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth}}
+        \toprule
+        \textbf{$R_L$ (k$\Omega$)} & \textbf{$V_L$ (V)} \\
+        \midrule
+        Sin carga & 2.07 \\
+        20 & 1.13 \\
+        10 & 0.77 \\
+        4.7 & 0.44 \\
+        2.7 & 0.29 \\
+        1 & 0.11 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figuras/figura11_prueba_carga.png}
+    \caption{Evidencias fotográficas de la prueba de carga para $D=128$.}
+    \label{fig:prueba-carga}
+\end{figure}
+
+\subsection{Estimación de la resistencia de salida}
+
+Los resultados anteriores permiten realizar una estimación aproximada de la resistencia interna de salida del VDAC8. El comportamiento puede aproximarse mediante un modelo equivalente de Thévenin, como el que se muestra en la Figura~\ref{fig:thevenin}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figuras/figura12_thevenin.png}
+    \caption{Circuito equivalente de Thévenin utilizado para estimar la resistencia de salida del VDAC8.}
+    \label{fig:thevenin}
+\end{figure}
+
+Para este modelo:
+\begin{equation}
+V_L=V_{OC}\frac{R_L}{R_{OUT}+R_L}
+\end{equation}
+
+Despejando la resistencia de salida:
+\begin{equation}
+R_{OUT}=R_L\left(\frac{V_{OC}}{V_L}-1\right).
+\end{equation}
+
+Utilizando $V_{OC}=2.07$ V, se obtiene una estimación para cada resistencia, presentada en la Tabla~\ref{tab:rout}.
+
+\begin{table}[H]
+    \centering
+    \caption{Estimación experimental de la resistencia de salida del VDAC8 mediante un modelo equivalente de Thévenin.}
+    \label{tab:rout}
+    \begin{tabular}{rrr}
+        \toprule
+        \textbf{$R_L$ (k$\Omega$)} & \textbf{$V_L$ (V)} & \textbf{$R_{OUT}$ (k$\Omega$)} \\
+        \midrule
+        20 & 1.13 & 16.64 \\
+        10 & 0.77 & 16.88 \\
+        4.7 & 0.44 & 17.41 \\
+        2.7 & 0.29 & 16.60 \\
+        1 & 0.11 & 17.82 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+El promedio de estas estimaciones es aproximadamente:
+\begin{equation}
+R_{OUT}\approx17.1\,\mathrm{k}\Omega.
+\end{equation}
+
+Este resultado se encuentra en el mismo orden de magnitud que el valor típico de resistencia de salida indicado para el VDAC8 en el rango de 4 V, de aproximadamente 16 k$\Omega$. La diferencia entre la estimación experimental y el valor típico indicado en la documentación es de aproximadamente:
+\begin{equation}
+17.1-16=1.1\,\mathrm{k}\Omega,
+\end{equation}
+o alrededor de un 6.7\% respecto al valor típico de referencia. Este resultado no debe interpretarse como una medición exacta del parámetro interno, sino como una estimación experimental basada en un modelo resistivo equivalente.
+
+El error absoluto se calculó mediante:
+\begin{equation}
+E=V_{\mathrm{medida}}-V_{\mathrm{teorica}}.
+\end{equation}
+
+La diferencia absoluta promedio de las diez mediciones fue aproximadamente $|E|=18.2$ mV, mientras que el mayor error absoluto observado fue de $|E|_{\max}=30$ mV.
+
+Los resultados muestran que la tensión de salida aumenta al incrementar el código digital y que las mediciones se mantienen cercanas a los valores calculados mediante el modelo ideal.
+
+\section{Gráficas experimentales}
+
+\subsection{Código digital frente a tensión de salida}
+
+La Gráfica~\ref{gra:codigo-tension} compara los valores teóricos y experimentales de tensión de salida para los diez códigos digitales evaluados. Esta gráfica permite visualizar directamente qué tan cerca se encuentran las mediciones de la relación ideal.
+
+\grafica[0.82\textwidth]{grafica1_codigo_tension.png}{Relación entre el código digital $D$ y la tensión de salida teórica y medida.}{gra:codigo-tension}
+
+\subsection{Resistencia de carga frente a tensión de salida}
+
+La Gráfica~\ref{gra:carga-tension} presenta las tensiones medidas en función de la resistencia de carga para $D=128$, a partir de los datos de la Tabla~\ref{tab:carga}.
+
+\grafica[0.82\textwidth]{grafica2_carga_tension.png}{Relación entre la resistencia de carga y la tensión de salida para $D=128$.}{gra:carga-tension}
+
+\section{Análisis de resultados}
+
+Los resultados obtenidos permiten identificar tres comportamientos principales.
+
+En primer lugar, existe una relación aproximadamente lineal entre el código digital aplicado al VDAC8 y la tensión de salida. Al incrementar el código desde 0 hasta 255, la tensión aumenta desde aproximadamente 0 V hasta un valor cercano a 4.08 V.
+
+En segundo lugar, los valores medidos presentan pequeñas diferencias respecto a los valores ideales calculados. Para las diez mediciones iniciales, el error absoluto promedio fue de aproximadamente 18.2 mV y el máximo error absoluto fue de 30 mV. Estas diferencias pueden atribuirse al comportamiento real del dispositivo y a las condiciones de medición, por lo que la ecuación ideal debe entenderse como un modelo de referencia y no como una descripción exacta de todos los efectos físicos del circuito.
+
+Finalmente, la prueba de carga mostró un efecto considerable sobre la tensión de salida. Cuando la resistencia conectada al VDAC8 disminuyó, también disminuyó la tensión medida. Por ejemplo, con $R_L=20$ k$\Omega$ se obtuvo $V_L=1.13$ V, mientras que con $R_L=1$ k$\Omega$ se obtuvo $V_L=0.11$ V. Esto es consistente con el modelo de una salida que presenta una resistencia interna significativa y que, por tanto, no puede considerarse una fuente de tensión ideal.
+
+\section{Problemas encontrados y soluciones}
+
+Durante el desarrollo del proyecto surgieron dos dificultades principales, relacionadas tanto con la comprensión inicial del alcance del experimento como con la selección de los parámetros de caracterización más adecuados para los recursos disponibles en el laboratorio.
+
+La primera dificultad se presentó en la etapa inicial del trabajo. El grupo concentró sus primeros esfuerzos en verificar que el VDAC8 respondiera correctamente ante distintos códigos digitales, por lo que las diez mediciones iniciales de tensión de salida se realizaron antes de revisar en detalle la documentación técnica del componente. Solo después de confirmar el funcionamiento del montaje se estudiaron con mayor profundidad tanto la hoja de datos del VDAC8 como la de un DAC convencional utilizado como referencia metodológica. Esta revisión posterior permitió comprender de manera más completa la arquitectura interna del conversor y reconocer el conjunto de parámetros que, en general, se emplean para caracterizar un DAC.
+
+La segunda dificultad consistió en determinar cuáles de esos parámetros podían medirse de forma confiable. Parámetros como la no linealidad integral (INL), la no linealidad diferencial (DNL), el tiempo de establecimiento o el comportamiento dinámico de la salida requieren barridos de código mucho más densos, montajes específicos y equipos capaces de capturar la respuesta en el dominio del tiempo. Ante esta limitación, el grupo decidió reorientar el alcance del experimento hacia parámetros estáticos que sí podían obtenerse de manera reproducible con el montaje empleado: la relación entre código digital y tensión de salida, la tensión mínima y máxima, el error respecto al valor teórico y el comportamiento de la salida frente a diferentes cargas resistivas.
+
+Precisamente esta última prueba ---la de carga--- resultó ser un punto de inflexión metodológico: los resultados evidenciaron que la salida del VDAC8 no podía tratarse como una fuente de tensión ideal, dado que su valor disminuía de forma apreciable al conectar resistencias de carga menores. Esta observación llevó al grupo a incorporar un modelo equivalente de Thévenin para estimar, de manera indirecta, la resistencia de salida del conversor, lo cual amplió el alcance analítico del proyecto más allá de la verificación inicialmente planteada.
+
+\begin{table}[H]
+    \centering
+    \caption{Dificultades y ajustes realizados.}
+    \label{tab:problemas}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth}}
+        \toprule
+        \textbf{Problema} & \textbf{Causa identificada} & \textbf{Solución aplicada} \\
+        \midrule
+        Comprensión inicial del alcance & Se verificó primero el funcionamiento antes de profundizar en la documentación técnica. & Se revisaron las hojas de datos y se ajustó el enfoque de caracterización. \\
+        Selección de parámetros medibles & INL, DNL y parámetros dinámicos requieren procedimientos e instrumentación específicos. & Se priorizaron parámetros estáticos y se incorporó la estimación de $R_{OUT}$ mediante Thévenin. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusiones}
+
+El desarrollo experimental permitió responder la pregunta planteada al inicio del proyecto y, en conjunto, confirmar el comportamiento esperado del VDAC8 de la PSoC 5LP como conversor digital-analógico de tensión.
+
+En primer lugar, se verificó que el VDAC8, configurado en el rango de 4 V, presenta una relación aproximadamente lineal entre el código digital de entrada y la tensión de salida obtenida, de acuerdo con el modelo teórico $V_{OUT}=(D/256)\times4.096$ V. Las diez mediciones realizadas mostraron una diferencia absoluta promedio de 18.2 mV respecto al valor calculado, con un error máximo de 30 mV, lo cual representa una desviación reducida, inferior al 1\% de la escala completa, y confirma que el dispositivo reproduce de forma consistente el comportamiento esperado dentro de las condiciones del laboratorio.
+
+En segundo lugar, la caracterización de los límites de operación confirmó que la salida del VDAC8 cubre efectivamente el rango especificado para la configuración utilizada: se midió una tensión de 0.00 V para el código mínimo ($D=0$) y de 4.054 V para el código máximo ($D=255$), frente a un valor teórico de 4.080 V, con una diferencia de $-26$ mV en el extremo superior de la escala.
+
+En tercer lugar, la prueba de carga resistiva demostró que la salida del VDAC8 no se comporta como una fuente de tensión ideal. Al conectar resistencias entre 20 k$\Omega$ y 1 k$\Omega$ para un código fijo $D=128$, la tensión medida disminuyó desde 2.07 V (sin carga) hasta 0.11 V con la resistencia más pequeña, lo que evidencia una caída de tensión considerable asociada a la resistencia interna del dispositivo. A partir de estos datos, y mediante un modelo equivalente de Thévenin, se estimó una resistencia de salida promedio de aproximadamente 17.1 k$\Omega$.
+
+En conjunto, estos resultados permiten concluir que el VDAC8 convierte el código digital en una tensión analógica de forma aproximadamente lineal y con buena correspondencia respecto al modelo ideal en condiciones sin carga, pero que su salida posee una resistencia interna no despreciable que debe considerarse cuando el DAC se conecta a cargas de baja impedancia.
+
+\section*{Revisión por pares}
+\addcontentsline{toc}{section}{Revisión por pares}
+
+Esta sección se completará con las observaciones recibidas de otro equipo y las correcciones realizadas a partir de dicha revisión antes de integrar el capítulo en el documento colaborativo.
+
+\begin{thebibliography}{9}
+
+\bibitem{cypress}
+Cypress Semiconductor. \emph{PSoC 5LP architecture technical reference manual}.
+
+\bibitem{vdac8}
+Infineon Technologies. (2017). \emph{8-Bit Voltage Digital to Analog Converter (VDAC8)} (N.o de documento 001-84983, Rev. *D).\\
+\url{https://www.infineon.com/assets/row/public/documents/cross-divisions/396/infineon-component-8-bit-voltage-dac-vdac8-v1.90-software-module-datasheets-en.pdf}
+
+\bibitem{proyecto}
+Proyecto 1. (2026). \emph{Exploración analógica con PSoC 5LP: Guía de proyecto} [Documento de curso].
+
+\bibitem{dac8562}
+Texas Instruments. (s.f.). \emph{DAC8562: 16-bit, dual-channel, low-power, voltage-output digital-to-analog converter}.\\
+\url{https://www.ti.com/product/DAC8562}
+
+\end{thebibliography}
+
+\end{document}

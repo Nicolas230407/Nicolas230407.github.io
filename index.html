@@ -167,7 +167,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
   <h2>Sobre mí</h2>
   <div>
     <p>Soy estudiante de sexto semestre de Ingeniería Electrónica en la Universidad Surcolombiana. Aquí reúno los proyectos de la materia Análoga III, el punto de partida de mi camino profesional como ingeniero.</p>
-    <p>Este semestre aprendí a trabajar como se trabaja fuera del aula: partir de un problema real, hablar con los usuarios, decidir con criterios y datos, diseñar en KiCad, medir y aceptar cuando un resultado no cumple, para corregirlo en la siguiente versión. Los proyectos 2 a 6 los desarrollé en equipo con Valentina Triviño, Juan David Hernández, Carlos Julio Bonilla y Santiago Gómez, bajo la orientación del Ing. Julián Adolfo Ramírez.</p>
+    <p>Este semestre aprendí a trabajar como se trabaja fuera del aula: partir de un problema real, hablar con los usuarios, decidir con criterios y datos, diseñar en KiCad, medir y aceptar cuando un resultado no cumple, para corregirlo en la siguiente versión. Todos los proyectos los desarrollé en equipo con Valentina Triviño, Juan David Hernández, Carlos Julio Bonilla y Santiago Gómez, bajo la orientación del Ing. Julián Adolfo Ramírez.</p>
   </div>
 </div></section>
 
@@ -179,21 +179,25 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 
   <article class="proj" id="p1">
     <div class="media">
-      <div class="placeholder" aria-hidden="true">
-        <svg viewBox="0 0 400 260"><g fill="none" stroke="#d9a441" stroke-width="4">
-          <path d="M30 220 H90 V180 H150 V140 H210 V100 H270 V60 H330 V30 H370"/></g>
-          <g fill="#f4f7f5" font-family="Space Grotesk,sans-serif" font-size="16">
-          <text x="30" y="250">código digital</text><text x="300" y="250">tensión</text></g>
-          <path d="M30 230 H380" stroke="#ffffff44" stroke-width="2"/><path d="M30 230 V20" stroke="#ffffff44" stroke-width="2"/>
-        </svg>
+      <figure class="shot white"><img src="assets/img/p1-grafica-codigo.jpg" alt="Gráfica de tensión de salida teórica y medida frente al código digital del VDAC8"><figcaption>Tensión de salida teórica y medida para diez códigos digitales</figcaption></figure>
+      <div class="duo">
+        <figure class="shot h240"><img src="assets/img/p1-medicion-maximo.jpg" alt="Multímetro UT61E+ midiendo 4,054 V con el código máximo 255"></figure>
+        <figure class="shot white h240"><img src="assets/img/p1-grafica-carga.jpg" alt="Gráfica de tensión de salida en función de la resistencia de carga para D = 128"></figure>
       </div>
     </div>
     <div>
-      <div class="tag"><i>1</i>Proyecto 1 · Conversión digital–analógica</div>
-      <h3>DAC de tensión con PSoC</h3>
-      <p>Construimos un convertidor digital–analógico de tensión usando un PSoC: a partir de un valor digital, el sistema entrega un nivel de tensión analógica a la salida.</p>
-      <div class="chips"><span>PSoC</span><span>DAC</span><span>Electrónica mixta</span></div>
-      <div class="links"><a href="proyectos/01-dac-psoc/">Archivos del proyecto</a></div>
+      <div class="tag"><i>1</i>Proyecto 1 · Exploración analógica con PSoC 5LP</div>
+      <h3>Caracterización experimental del VDAC8</h3>
+      <p>Caracterizamos el DAC de tensión de 8 bits (VDAC8) de la tarjeta PSoC 5LP CY8CKIT-059: cómo responde la salida al código digital en el rango de 0 a 4,080 V (16 mV por bit) y cómo la afecta una carga resistiva. Lo configuramos en PSoC Creator, sacamos la salida por el pin P3[0] y medimos con multímetro.</p>
+      <table><thead><tr><th>Resultado</th><th class="n">Valor</th></tr></thead><tbody>
+        <tr><td>Error absoluto promedio (10 códigos)</td><td class="n">18,2 mV</td></tr>
+        <tr><td>Error absoluto máximo</td><td class="n">30 mV</td></tr>
+        <tr><td>Salida con D = 255 (teórico 4,080 V)</td><td class="n">4,054 V</td></tr>
+        <tr><td>Resistencia de salida estimada (Thévenin)</td><td class="n">≈ 17,1 kΩ</td></tr>
+      </tbody></table>
+      <p>La resistencia de salida la estimamos conectando cargas de 20 kΩ a 1 kΩ con D = 128: la tensión cae de 2,07 V a 0,11 V. El valor obtenido queda a un 6,7 % del típico de la hoja de datos (unos 16 kΩ), lo que muestra que esta salida necesita un búfer para alimentar cargas.</p>
+      <div class="chips"><span>PSoC 5LP</span><span>PSoC Creator</span><span>DAC de 8 bits</span><span>Modelo de Thévenin</span><span>LaTeX</span></div>
+      <div class="links"><a href="proyectos/01-dac-psoc/Informe_Proyecto_1.pdf">Informe (PDF)</a><a href="proyectos/01-dac-psoc/">Ficha del proyecto</a></div>
     </div>
   </article>
 
@@ -311,7 +315,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 <section id="habilidades" class="band skills"><div class="wrap">
   <div class="sec-h"><h2>Habilidades</h2><p>Lo que usé y practiqué en estos proyectos.</p></div>
   <div class="sk">
-    <div><h3>Diseño electrónico</h3><ul><li>Reguladores lineales (LM317): cálculo de la red de ajuste, disipación y tolerancias</li><li>Esquemáticos y PCB en KiCad, de una cara y SMD</li><li>Verificación ERC y DRC</li><li>Conversión digital–analógica con PSoC</li></ul></div>
+    <div><h3>Diseño electrónico</h3><ul><li>Reguladores lineales (LM317): cálculo de la red de ajuste, disipación y tolerancias</li><li>Esquemáticos y PCB en KiCad, de una cara y SMD</li><li>Verificación ERC y DRC</li><li>Caracterización de un DAC en PSoC 5LP con PSoC Creator</li></ul></div>
     <div><h3>Fabricación y pruebas</h3><ul><li>Gerber, perforación, BOM y CPL para JLCPCB</li><li>Diseño para fresado CNC</li><li>Simulación en Multisim</li><li>Montaje en protoboard y medición con multímetro</li><li>Carcasas con impresión 3D</li></ul></div>
     <div><h3>Proceso de ingeniería</h3><ul><li>Customer Discovery y Lean Startup</li><li>Requisitos medibles y matrices de decisión</li><li>Análisis de costos de fabricación</li><li>Informes técnicos y pósteres académicos</li><li>Trabajo en equipo</li></ul></div>
   </div>
