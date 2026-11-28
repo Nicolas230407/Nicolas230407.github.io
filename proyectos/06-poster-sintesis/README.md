@@ -11,6 +11,5 @@ El póster cuenta el recorrido completo con el ciclo de Lean Startup (ideas → 
 2. Evolución del esquemático en cuatro versiones (A a D) y por qué se pasó de una a otra.
 3. El PMV del Proyecto 4.
 4. Comparación entre la versión del Proyecto 4 y la versión industrial del Proyecto 5.
-5. Aprendizaje: el diseño más óptimo fue el que cumplió todos los requisitos sin cambiar la idea del PMV.
 
 ![Póster](p6-poster.jpg)
