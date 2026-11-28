@@ -202,7 +202,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 
 <section id="proceso" class="band alt"><div class="wrap">
   <div class="sec-h"><h2>Cómo evolucionó el trabajo</h2><p>Fechas tomadas de los informes y del póster final. Cada etapa dejó un error o un hallazgo que cambió la siguiente.</p></div>
-  <div class="two">
+  <div>
     <ol class="tl">
       <li><time>Inicio del semestre</time><b>Proyecto 1 · VDAC8 en PSoC 5LP</b><p>Primera caracterización experimental: la salida es lineal, pero su resistencia interna de unos 17 kΩ hace caer la tensión con cargas pequeñas.</p></li>
       <li><time>25 de septiembre</time><b>Primera idea, descartada</b><p>Empezamos con una alarma para emergencias. La descartamos porque partía de una solución y no de un problema observado.</p></li>
@@ -212,18 +212,6 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
       <li><time>9 de noviembre</time><b>Versión C: PMV del Proyecto 4</b><p>Esquemático y PCB finales de una cara. La salida de 3,3 V midió 3,1 V (−6 %): primer requisito que no se cumplió, quedó registrado y diagnosticado.</p></li>
       <li><time>26 de noviembre</time><b>Versión D: diseño industrial del Proyecto 5</b><p>3,3 V corregido a 3,31 V teórico, diodo D5, puntos de prueba y montaje SMD. ERC y DRC sin errores, y archivos aceptados por JLCPCB.</p></li>
     </ol>
-    <div>
-      <h3>Errores que cometimos y lo que aprendimos</h3>
-      <table class="stack"><thead><tr><th>Error</th><th>Lo que cambiamos</th></tr></thead><tbody>
-        <tr><td>Empezar con una idea escogida por nosotros (la alarma).</td><td>Partir de situaciones y usuarios reales.</td></tr>
-        <tr><td>Hacer la encuesta después de tener la solución, con preguntas que sugerían el problema.</td><td>Preguntar por hechos concretos y recientes, no por opiniones sobre la idea.</td></tr>
-        <tr><td>No documentar mientras trabajábamos: la bitácora se reconstruyó después.</td><td>Registrar cada decisión el mismo día.</td></tr>
-        <tr><td>Comprar materiales antes de cerrar los requisitos: el adaptador terminó definiendo el voltaje máximo.</td><td>Primero los requisitos, luego la compra.</td></tr>
-        <tr><td>No anotar las mediciones y perder notas de las conversaciones.</td><td>Foto de cada registro y carpeta compartida el mismo día.</td></tr>
-        <tr><td>Red de ajuste del 3,3 V (39 + 330 Ω) demasiado cerca del límite.</td><td>Calcular con margen: 62 + 330 Ω da 3,31 V.</td></tr>
-        <tr><td>Cotizar al final, con el diseño ya cerrado.</td><td>Revisar desde el inicio el costo de configuración y los componentes <i>Extended</i>.</td></tr>
-      </tbody></table>
-    </div>
   </div>
 </div></section>
 
