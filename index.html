@@ -115,6 +115,33 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .contact p{color:#b9cec3;max-width:60ch}
 footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw,16px)}
 
+
+.oma{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:4px 0 14px;padding:14px 16px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.oma dt{font-weight:600;color:var(--cu-ink)}.oma dd{margin:0}
+.oma dt.me,.oma dd.me{padding-top:8px;border-top:1px dashed var(--line)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:4px;border-radius:2px;background:#d9a44166}
+.tl li{position:relative;padding:0 0 22px 44px}
+.tl li:before{content:"";position:absolute;left:3px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--cu);box-shadow:inset 0 0 0 6px var(--mask)}
+.tl time{display:block;font:700 15px/1.3 "Space Grotesk",sans-serif;color:var(--cu-ink)}
+.tl b{display:block;font-size:17px;margin:2px 0}
+.tl p{margin:0;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px)}
+.two h3{font-size:22px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{padding:18px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.card h3{font-size:19px;margin-bottom:6px}.card p{margin:0 0 8px;font-size:15px}
+.card .ev{font-size:14px;color:var(--mute)}.card .ev a{color:var(--cu-ink);font-weight:600}
+.card.mine{border:2px solid var(--cu)}
+.card small{display:block;color:var(--cu-ink);font-weight:600;margin-bottom:4px;font-size:13px}
+.quote{margin:18px 0 0;padding:16px 18px;border-left:4px solid var(--cu);background:var(--soft);border-radius:0 10px 10px 0;max-width:80ch}
+.alt{background:var(--soft)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.ok{background:light-dark(#dff5e9,#123a27)}.pill.part{background:light-dark(#fff1d6,#3a2c10);color:light-dark(#8a5a12,#f0c36d)}.pill.no{background:light-dark(#fde3e1,#3d1512)}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.oma{grid-template-columns:minmax(0,1fr)}.oma dd{margin-bottom:6px}.oma dd.me{padding-top:0;border-top:0}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}}
 @media(max-width:860px){.hero .grid,.about,.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .media{order:0}.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}.h300{height:220px}.h240{height:200px}.trace{display:none}}
 </style>
@@ -124,8 +151,11 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 <nav><div class="wrap">
   <b>Nicolas Cortes Parra</b>
   <a href="#sobre-mi">Sobre mí</a>
+  <a href="#proceso">Proceso</a>
   <a href="#proyectos">Proyectos</a>
-  <a href="#habilidades">Habilidades</a>
+  <a href="#aporte">Mi aporte</a>
+  <a href="#equipo">Equipo</a>
+  <a href="#resultados">Resultados</a>
   <a href="#contacto">Contacto</a>
 </div></nav>
 
@@ -166,7 +196,34 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
   <h2>Sobre mí</h2>
   <div>
     <p>Soy estudiante de sexto semestre de Ingeniería Electrónica en la Universidad Surcolombiana. Aquí reúno los proyectos de la materia Análoga III, el punto de partida de mi camino profesional como ingeniero.</p>
-    <p>Este semestre aprendí a trabajar como se trabaja fuera del aula: partir de un problema real, hablar con los usuarios, decidir con criterios y datos, diseñar en KiCad, medir y aceptar cuando un resultado no cumple, para corregirlo en la siguiente versión. Todos los proyectos los desarrollé en equipo con Valentina Triviño, Juan David Hernández, Carlos Julio Bonilla y Santiago Gómez, bajo la orientación del Ing. Julián Adolfo Ramírez.</p>
+    <p>Este semestre aprendí a trabajar como se trabaja fuera del aula: partir de un problema real, hablar con los usuarios, decidir con criterios y datos, diseñar en KiCad, medir y aceptar cuando un resultado no cumple, para corregirlo en la siguiente versión. Todos los proyectos los desarrollé en equipo con Valentina Triviño, Juan David Hernández, Carlos Julio Bonilla y Santiago Gómez, bajo la orientación del Ing. Julián Adolfo Ramírez. Mi papel estuvo en las ideas, los esquemáticos, la documentación, el diseño de los pósteres y el registro de lo que había que mejorar en cada versión.</p>
+  </div>
+</div></section>
+
+<section id="proceso" class="band alt"><div class="wrap">
+  <div class="sec-h"><h2>Cómo evolucionó el trabajo</h2><p>Fechas tomadas de los informes y del póster final. Cada etapa dejó un error o un hallazgo que cambió la siguiente.</p></div>
+  <div class="two">
+    <ol class="tl">
+      <li><time>Inicio del semestre</time><b>Proyecto 1 · VDAC8 en PSoC 5LP</b><p>Primera caracterización experimental: la salida es lineal, pero su resistencia interna de unos 17 kΩ hace caer la tensión con cargas pequeñas.</p></li>
+      <li><time>25 de septiembre</time><b>Primera idea, descartada</b><p>Empezamos con una alarma para emergencias. La descartamos porque partía de una solución y no de un problema observado.</p></li>
+      <li><time>10 de octubre</time><b>Problema definido</b><p>Faltan fuentes cuando varios grupos comparten el laboratorio, y en casa no hay con qué terminar las prácticas.</p></li>
+      <li><time>21 de octubre</time><b>Versiones A y B del esquema</b><p>A: LM317 con DIP de 6 posiciones, descartada por tamaño y porque permitía activar dos voltajes a la vez. B: de 3 a 24 V, descartada por el costo del adaptador y el calor del LM317.</p></li>
+      <li><time>3 y 4 de noviembre</time><b>Simulación, protoboard y primeras PCB</b><p>Simulación en Multisim, montaje y primera medición. PCB versiones 1 y 2, cambio a jumpers, plano de tierra y LED con 1 kΩ.</p></li>
+      <li><time>9 de noviembre</time><b>Versión C: PMV del Proyecto 4</b><p>Esquemático y PCB finales de una cara. La salida de 3,3 V midió 3,1 V (−6 %): primer requisito que no se cumplió, quedó registrado y diagnosticado.</p></li>
+      <li><time>26 de noviembre</time><b>Versión D: diseño industrial del Proyecto 5</b><p>3,3 V corregido a 3,31 V teórico, diodo D5, puntos de prueba y montaje SMD. ERC y DRC sin errores, y archivos aceptados por JLCPCB.</p></li>
+    </ol>
+    <div>
+      <h3>Errores que cometimos y lo que aprendimos</h3>
+      <table class="stack"><thead><tr><th>Error</th><th>Lo que cambiamos</th></tr></thead><tbody>
+        <tr><td>Empezar con una idea escogida por nosotros (la alarma).</td><td>Partir de situaciones y usuarios reales.</td></tr>
+        <tr><td>Hacer la encuesta después de tener la solución, con preguntas que sugerían el problema.</td><td>Preguntar por hechos concretos y recientes, no por opiniones sobre la idea.</td></tr>
+        <tr><td>No documentar mientras trabajábamos: la bitácora se reconstruyó después.</td><td>Registrar cada decisión el mismo día.</td></tr>
+        <tr><td>Comprar materiales antes de cerrar los requisitos: el adaptador terminó definiendo el voltaje máximo.</td><td>Primero los requisitos, luego la compra.</td></tr>
+        <tr><td>No anotar las mediciones y perder notas de las conversaciones.</td><td>Foto de cada registro y carpeta compartida el mismo día.</td></tr>
+        <tr><td>Red de ajuste del 3,3 V (39 + 330 Ω) demasiado cerca del límite.</td><td>Calcular con margen: 62 + 330 Ω da 3,31 V.</td></tr>
+        <tr><td>Cotizar al final, con el diseño ya cerrado.</td><td>Revisar desde el inicio el costo de configuración y los componentes <i>Extended</i>.</td></tr>
+      </tbody></table>
+    </div>
   </div>
 </div></section>
 
@@ -195,6 +252,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <tr><td>Resistencia de salida estimada (Thévenin)</td><td class="n">≈ 17,1 kΩ</td></tr>
       </tbody></table>
       <p>La resistencia de salida la estimamos conectando cargas de 20 kΩ a 1 kΩ con D = 128: la tensión cae de 2,07 V a 0,11 V. El valor obtenido queda a un 6,7 % del típico de la hoja de datos (unos 16 kΩ), lo que muestra que esta salida necesita un búfer para alimentar cargas.</p>
+      <dl class="oma"><dt>Objetivo</dt><dd>Caracterizar experimentalmente el DAC de tensión de 8 bits (VDAC8) de la PSoC 5LP.</dd><dt>Meta</dt><dd>Medir la relación código–tensión en 10 puntos del rango y estimar la resistencia de salida con 5 cargas distintas.</dd><dt>Actividades</dt><dd>Configuración en PSoC Creator, mediciones con multímetro, gráficas y análisis con el modelo de Thévenin, informe en LaTeX.</dd><dt class="me">Mi aporte</dt><dd class="me">Aporte de ideas para el análisis y elaboración del informe.</dd></dl>
       <div class="chips"><span>PSoC 5LP</span><span>PSoC Creator</span><span>DAC de 8 bits</span><span>Modelo de Thévenin</span><span>LaTeX</span></div>
       <div class="links"><a href="proyectos/01-dac-psoc/Informe_Proyecto_1.pdf">Informe (PDF)</a><a href="proyectos/01-dac-psoc/">Ficha del proyecto</a></div>
     </div>
@@ -219,6 +277,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <tr><td>LM317 con potenciómetro</td><td class="n">68 %</td></tr>
         <tr><td>Módulo reductor (buck)</td><td class="n">61 %</td></tr>
       </tbody></table>
+      <dl class="oma"><dt>Objetivo</dt><dd>Identificar un problema real de los estudiantes y concebir una solución electrónica justificada.</dd><dt>Meta</dt><dd>Superar los gates 1, 3 y 4 con evidencia de usuarios y entregar un concepto con requisitos medibles.</dd><dt>Actividades</dt><dd>Conversaciones con compañeros, un monitor y el ingeniero; encuesta a 8 personas; matriz de decisión; simulación en Multisim.</dd><dt class="me">Mi aporte</dt><dd class="me">Bitácora de decisiones y aclaración de ideas durante el desarrollo; participé en la discusión del voltaje máximo y de la lista de voltajes.</dd></dl>
       <div class="chips"><span>Customer Discovery</span><span>Lean Startup</span><span>LM317</span><span>Matriz de decisión</span><span>Multisim</span></div>
       <div class="links"><a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf">Informe (PDF)</a><a href="proyectos/02-concepcion-fuente/">Ficha del proyecto</a></div>
     </div>
@@ -238,6 +297,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <tr><td>No pueden completar la práctica desde casa</td><td class="n">6 de 7</td></tr>
       </tbody></table>
       <p>La propuesta: una fuente con LM317 / LM337 y un multímetro DC basado en el ADC del PSoC 5LP, con hipótesis por contrastar sobre cobertura de prácticas y costo.</p>
+      <dl class="oma"><dt>Objetivo</dt><dd>Comunicar en un póster la necesidad priorizada y la propuesta de solución.</dd><dt>Meta</dt><dd>Resumir en una sola página la evidencia de 7 encuestas, el reto de diseño y las hipótesis por contrastar.</dd><dt>Actividades</dt><dd>Análisis de la encuesta, redacción y diseño gráfico del póster.</dd><dt class="me">Mi aporte</dt><dd class="me">Diseño del póster.</dd></dl>
       <div class="chips"><span>Investigación con usuarios</span><span>Comunicación técnica</span><span>Póster académico</span></div>
       <div class="links"><a href="proyectos/03-poster-laboratorio-mochila/Poster_Proyecto_3.pdf">Póster (PDF)</a></div>
     </div>
@@ -262,6 +322,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <tr><td>Directa</td><td class="n">11,3 V</td><td class="n">11,3 V</td><td class="ok">≥ 11 V</td></tr>
       </tbody></table>
       <p>La salida de 3,3 V quedó fuera de tolerancia. La causa estaba en la red de ajuste del LM317 (39 Ω + 330 Ω), y el cálculo mostró que con 62 Ω + 330 Ω sube a 3,31 V. También bajamos la corriente de los LED de unos 26 mA a 9 mA cambiando su resistencia de 360 Ω a 1 kΩ.</p>
+      <dl class="oma"><dt>Objetivo</dt><dd>Convertir el concepto en un producto mínimo viable que se pueda fabricar y medir.</dd><dt>Meta</dt><dd>Salidas de 3,3, 5 y 9 V dentro de ±5 %, salida directa ≥ 11 V y PCB de una cara fabricable en CNC.</dd><dt>Actividades</dt><dd>Cinco versiones de PCB entre el 3 y el 9 de noviembre, simulación, montaje en protoboard, medición con UT61E+ y carcasa 3D.</dd><dt class="me">Mi aporte</dt><dd class="me">Bitácora del proyecto y registro de los aspectos por mejorar (salida de 3,3 V fuera de tolerancia, corriente de los LED), que pasaron a la lista de cambios del Proyecto 5.</dd></dl>
       <div class="chips"><span>KiCad</span><span>Multisim</span><span>Diseño PCB una cara</span><span>Fresado CNC</span><span>Impresión 3D</span><span>Medición</span></div>
       <div class="links"><a href="proyectos/04-pmv-fuente-protoboard/Informe_Proyecto_4.pdf">Informe (PDF)</a><a href="proyectos/04-pmv-fuente-protoboard/">Ficha del proyecto</a></div>
     </div>
@@ -286,6 +347,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <li>Gerber, perforación, BOM y CPL generados en KiCad, revisados en GerbView y aceptados por JLCPCB.</li>
         <li>Análisis de costo honesto: la cotización dio USD 73,14 frente a un límite de USD 20. El 67 % venía de la configuración del ensamblaje y la carga de alimentadores, y dejamos propuestas concretas para bajarlo.</li>
       </ul>
+      <dl class="oma"><dt>Objetivo</dt><dd>Llevar el PMV a un diseño fabricable y ensamblable industrialmente.</dd><dt>Meta</dt><dd>ERC y DRC sin errores, archivos aceptados por JLCPCB y costo de hasta USD 20 por pedido.</dd><dt>Actividades</dt><dd>Rediseño SMD, ruteo en una cara, verificación ERC/DRC, exportación de Gerber, BOM y CPL, cotización y análisis de costos.</dd><dt class="me">Mi aporte</dt><dd class="me">Seguimiento de las mejoras pendientes del PMV y elaboración de la documentación del informe.</dd></dl>
       <div class="chips"><span>KiCad</span><span>SMD</span><span>ERC / DRC</span><span>Gerber · BOM · CPL</span><span>JLCPCB</span><span>Análisis de costos</span></div>
       <div class="links"><a href="proyectos/05-fabricacion-industrial/Informe_Proyecto_5.pdf">Informe (PDF)</a><a href="proyectos/05-fabricacion-industrial/">Archivos KiCad y de fabricación</a></div>
     </div>
@@ -306,9 +368,68 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <tr><td>Protección del regulador</td><td>Pendiente</td><td>Diodo D5</td></tr>
       </tbody></table>
       <p class="note">Lo que aprendimos: el mejor diseño fue el que cumplió todos los requisitos sin cambiar la idea del PMV.</p>
+      <dl class="oma"><dt>Objetivo</dt><dd>Sintetizar en un póster el recorrido de los proyectos 4 y 5.</dd><dt>Meta</dt><dd>Explicar con el ciclo de Lean Startup por qué el diseño evolucionó de la versión A a la D.</dd><dt>Actividades</dt><dd>Selección de evidencias, tabla de decisiones, comparación P4 → P5 y diseño gráfico.</dd><dt class="me">Mi aporte</dt><dd class="me">Diseño del póster.</dd></dl>
+      <div class="chips"><span>Lean Startup</span><span>Póster académico</span><span>Comunicación técnica</span></div>
       <div class="links"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Póster (PDF)</a></div>
     </div>
   </article>
+</div></section>
+
+<section id="aporte" class="band"><div class="wrap">
+  <div class="sec-h"><h2>Mi aporte al equipo</h2><p>Lo que hice en el grupo y dónde se puede comprobar.</p></div>
+  <div class="cards">
+    <div class="card mine"><h3>Surgimiento de ideas</h3><p>Propuse y aclaré ideas durante todo el desarrollo, y participé en la discusión del voltaje máximo y de la lista de voltajes que definieron el producto.</p><p class="ev">Evidencia: tabla de roles de los informes <a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf">2</a> y <a href="proyectos/04-pmv-fuente-protoboard/Informe_Proyecto_4.pdf">4</a>.</p></div>
+    <div class="card mine"><h3>Esquemáticos</h3><p>Participé en la realización de los esquemáticos que llevaron el diseño de la versión A (DIP de 6 posiciones) a la D (diseño industrial).</p><p class="ev">Evidencia: evolución A → D en el <a href="#p6">póster final</a>.</p></div>
+    <div class="card mine"><h3>Documentación</h3><p>Redacté la bitácora de decisiones y participé en la elaboración de los informes y documentos de cada entrega.</p><p class="ev">Evidencia: informes de los proyectos <a href="#p1">1</a>, <a href="#p2">2</a>, <a href="#p4">4</a> y <a href="#p5">5</a>.</p></div>
+    <div class="card mine"><h3>Diseño de los pósteres</h3><p>Diseñé los pósteres que resumen el trabajo del equipo: la exploración con usuarios y la síntesis del recorrido completo.</p><p class="ev">Evidencia: pósteres de los proyectos <a href="#p3">3</a> y <a href="#p6">6</a>.</p></div>
+    <div class="card mine"><h3>Registro de mejoras</h3><p>Anotaba cada aspecto que había que mejorar después de las pruebas y revisiones. Esa lista es la que se ve resuelta en el Proyecto 5:</p><p class="ev">3,3 V fuera de tolerancia → 62 + 330 Ω · LED a 26 mA → 1 kΩ, 9 mA · regulador sin protección → diodo D5 · puntos de prueba incompletos → VIN, VOUT y GND.</p></div>
+  </div>
+  <p class="quote">Lo que más aprendí de mi rol: un registro hecho el mismo día vale más que la memoria del equipo. En el Proyecto 2 tuvimos que reconstruir la bitácora; desde el Proyecto 4, anotar cada falla y cada corrección fue lo que nos permitió explicar por qué el diseño cambió de una versión a otra.</p>
+</div></section>
+
+<section id="equipo" class="band alt"><div class="wrap">
+  <div class="sec-h"><h2>El equipo</h2><p>Cinco integrantes con roles complementarios, según la organización del equipo registrada en los informes 2 y 4.</p></div>
+  <div class="cards">
+    <div class="card"><small>Ejecución del proyecto</small><h3>Valentina Triviño Jaimes</h3><p>Simulaciones en Multisim, montaje y pruebas en protoboard, esquemáticos y PCB en KiCad. Llevó el prototipo a las revisiones con el ingeniero.</p></div>
+    <div class="card"><small>Bitácora</small><h3>Juan David Hernández</h3><p>Registro de decisiones, línea de tiempo y registro de evidencias.</p></div>
+    <div class="card mine"><small>Bitácora e ideas del proyecto</small><h3>Nicolas Cortes Parra</h3><p>Ideas, esquemáticos, documentación, diseño de los pósteres y registro de mejoras.</p></div>
+    <div class="card"><small>Bitácora y comunicación con el ingeniero</small><h3>Carlos Julio Bonilla Vargas</h3><p>Apuntes en las revisiones con el ingeniero; llevó sus comentarios a la lista de requisitos.</p></div>
+    <div class="card"><small>Planteamiento de problemas y encuesta</small><h3>Santiago Gómez Gómez</h3><p>Propuso ideas para plantear los problemas, diseñó y aplicó la encuesta y apoyó la comparación de ideas.</p></div>
+  </div>
+  <div class="two" style="margin-top:28px">
+    <div><h3>Cómo trabajamos</h3><ul>
+      <li>Revisiones con el Ing. Julián Adolfo Ramírez: una persona llevaba el prototipo, otra tomaba apuntes, y los comentarios pasaban a la lista de requisitos.</li>
+      <li>Varias personas a cargo de la bitácora, para no depender de una sola memoria.</li>
+      <li>Decisiones con criterios explícitos: la matriz de decisión y la tabla de versiones A → D muestran por qué se eligió cada opción.</li>
+    </ul></div>
+    <div><h3>Reflexión sobre la dinámica</h3><p>Repartir los roles nos dejó avanzar en paralelo: mientras se montaba y medía, otros documentaban y preparaban la siguiente revisión. El costo fue la coordinación, porque al principio las notas quedaron dispersas. Lo resolvimos con registros el mismo día en una carpeta compartida, y eso fue lo que hizo posible el póster final.</p></div>
+  </div>
+</div></section>
+
+<section id="resultados" class="band"><div class="wrap">
+  <div class="sec-h"><h2>Resultados finales</h2><p>Estado del diseño al cierre del Proyecto 5 (26 de noviembre de 2026), con el procedimiento detrás de cada resultado.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Requisito</th><th>Procedimiento</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>
+      <tr><td>Salida de 3,3 V ±5 %</td><td>Ecuación del LM317; medición en protoboard (P4)</td><td>3,1 V medido (P4) → 3,31 V teórico (P5)</td><td><span class="pill part">Teórico, sin medir</span></td></tr>
+      <tr><td>Salida de 5 V ±5 %</td><td>Medición con UT61E+ en protoboard</td><td>5,0 V</td><td><span class="pill ok">Cumple</span></td></tr>
+      <tr><td>Salida de 9 V ±5 %</td><td>Medición con UT61E+ en protoboard</td><td>8,9 V (−1,1 %)</td><td><span class="pill ok">Cumple sin carga</span></td></tr>
+      <tr><td>Salida directa ≥ 11 V</td><td>Medición en protoboard</td><td>11,3 V</td><td><span class="pill ok">Cumple</span></td></tr>
+      <tr><td>LED seguro (≤ 20 mA)</td><td>Cálculo con resistencia de 1 kΩ</td><td>≈ 9 mA</td><td><span class="pill ok">Cumple</span></td></tr>
+      <tr><td>Verificación eléctrica</td><td>ERC de KiCad</td><td>0 errores, 3 avisos justificados</td><td><span class="pill ok">Cumple</span></td></tr>
+      <tr><td>Verificación física</td><td>DRC de KiCad</td><td>0 errores, 0 avisos, 0 conexiones pendientes</td><td><span class="pill ok">Cumple</span></td></tr>
+      <tr><td>Archivos de fabricación</td><td>Gerber, Excellon, BOM y CPL revisados en GerbView y cargados en JLCPCB</td><td>Procesados, con vista previa del ensamblaje</td><td><span class="pill ok">Cumple</span></td></tr>
+      <tr><td>Costo ≤ USD 20</td><td>Cotización en JLCPCB</td><td>USD 73,14, sin conectores THT ni jumpers</td><td><span class="pill no">No cumple</span></td></tr>
+      <tr><td>Validación funcional y térmica</td><td>Pendiente de fabricación</td><td>La PCB industrial no se fabricó</td><td><span class="pill part">Pendiente</span></td></tr>
+    </tbody></table></div>
+  <div class="two" style="margin-top:28px">
+    <div><h3>Análisis crítico</h3><p>El diseño está verificado, pero no validado. ERC y DRC confirman que la placa está bien construida en KiCad, no que funcione: la corrección de 3,3 V es teórica, y la salida de 9 V necesita una prueba bajo carga, porque después del diodo de protección el margen del LM317 puede quedar corto. El costo es el incumplimiento más claro: el 67 % viene de la configuración del ensamblaje y la carga de alimentadores, no del circuito.</p><p>También reconocemos límites en la evidencia de usuarios: la encuesta fue pequeña, las conversaciones se reconstruyeron de memoria y no se hizo el experimento del Gate 2.</p></div>
+    <div><h3>Siguientes pasos</h3><ol>
+      <li>Fabricar la PCB industrial y medir las cuatro salidas con carga.</li>
+      <li>Validar la regulación a 9 V y la temperatura del LM317.</li>
+      <li>Bajar el costo: PCBA económica, componentes <i>Basic</i>, unificar referencias y comparar fabricantes.</li>
+      <li>Hacer la observación estructurada del laboratorio y el experimento del Gate 2.</li>
+    </ol></div>
+  </div>
 </div></section>
 
 <section id="habilidades" class="band skills"><div class="wrap">
@@ -330,6 +451,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 
 <script>
 {
+  for (const t of document.querySelectorAll("table.stack")) { const h=[...t.rows[0].cells].map(c=>c.textContent); for (const r of [...t.rows].slice(1)) [...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""); }
   // Escribe aquí tus datos de contacto. Los que dejes vacíos no se muestran.
   const CONTACTO = {
     correo: "nicolass.personal23@gmail.com",
