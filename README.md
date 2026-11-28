@@ -27,19 +27,6 @@ Este es mi portafolio académico. Empieza en **Análoga III**, el punto de parti
 - **Diseño de los pósteres:** proyectos 3 y 6.
 - **Registro de mejoras:** anoté cada aspecto por mejorar; esa lista se ve resuelta en el Proyecto 5 (3,3 V corregido, LED a 9 mA, diodo D5 y puntos de prueba).
 
-## Resultados finales (26 de noviembre de 2026)
-
-| Requisito | Resultado | Estado |
-|---|---|---|
-| 3,3 V ±5 % | 3,1 V medido (P4) → 3,31 V teórico (P5) | Teórico, sin medir |
-| 5 V ±5 % | 5,0 V | Cumple |
-| 9 V ±5 % | 8,9 V | Cumple sin carga |
-| Salida directa ≥ 11 V | 11,3 V | Cumple |
-| ERC / DRC | 0 errores / 0 errores | Cumple |
-| Archivos para JLCPCB | Procesados | Cumple |
-| Costo ≤ USD 20 | USD 73,14 | No cumple |
-| Validación funcional y térmica | PCB industrial sin fabricar | Pendiente |
-
 ## Habilidades
 
 - **Diseño electrónico:** reguladores lineales (LM317), esquemáticos y PCB en KiCad, verificación ERC/DRC, caracterización de un DAC en PSoC 5LP con PSoC Creator.
