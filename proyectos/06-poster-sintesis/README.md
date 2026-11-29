@@ -7,9 +7,23 @@
 
 El póster cuenta el recorrido completo con el ciclo de Lean Startup (ideas → crear → producto → medir → datos → aprender):
 
-1. Problema y primer supuesto, a partir de entrevistas y encuestas.
+1. Problema y primer supuesto, a partir de 15 personas entrevistadas o encuestadas.
 2. Evolución del esquemático en cuatro versiones (A a D) y por qué se pasó de una a otra.
-3. El PMV del Proyecto 4.
+3. El PMV fabricado del Proyecto 4.
 4. Comparación entre la versión del Proyecto 4 y la versión industrial del Proyecto 5.
+
+## Cumplimiento de los requerimientos
+
+| Requerimiento | Resultado | Estado |
+|---|---|---|
+| Salidas de 3,3 / 5 / 9 V con ±5 % | 3,31 V · 5,04 V · 9,08 V | ✅ Cumple |
+| Portátil, junto a la protoboard | Placa de 60 × 45 mm | ✅ Cumple |
+| Un solo voltaje a la vez | Selección con jumpers | ✅ Cumple |
+| LED seguro (≤ 20 mA) | ≈ 9 mA con 1 kΩ | ✅ Cumple |
+| Protección y verificación | Diodo D5 y puntos VIN, VOUT y GND | ✅ Cumple |
+| PCB fabricable | ERC y DRC sin errores; archivos aceptados por JLCPCB | ✅ Cumple |
+| Bajo costo (≤ USD 20) | USD 73,14 | ❌ No cumple |
+
+El diseño final cumplió todos los requerimientos técnicos. El único que no se cumplió fue el precio: la cotización de USD 73,14 superó por mucho el límite de USD 20.
 
 ![Póster](p6-poster.jpg)

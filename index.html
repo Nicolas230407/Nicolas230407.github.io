@@ -102,7 +102,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--mute)}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ok{color:light-dark(#137a4b,#5fd39a);font-weight:600}.no{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.ok{color:light-dark(#137a4b,#5fd39a);font-weight:600;white-space:nowrap}.no{color:light-dark(#b3261e,#ff8a80);font-weight:600;white-space:nowrap}
 .note{font-size:14px;color:var(--mute)}
 
 /* habilidades y contacto */
@@ -342,18 +342,23 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 
   <article class="proj" id="p6">
     <div class="media">
-      <figure class="shot poster"><a href="assets/img/p6-poster.jpg"><img src="assets/img/p6-poster.jpg" alt="Póster: Diseño de fuente variable portátil, síntesis de los proyectos 4 y 5"></a><figcaption>Toca la imagen para ver el póster completo</figcaption></figure>
+      <figure class="shot poster"><a href="assets/img/p6-poster-v2.jpg"><img src="assets/img/p6-poster-v2.jpg" alt="Póster: Diseño de fuente variable portátil, síntesis de los proyectos 4 y 5"></a><figcaption>Toca la imagen para ver el póster completo</figcaption></figure>
     </div>
     <div>
       <div class="tag"><i>6</i>Proyecto 6 · Póster de síntesis</div>
       <h3>Diseño de fuente variable portátil</h3>
-      <p>El póster final cuenta todo el recorrido con el ciclo de Lean Startup: el problema, las cuatro versiones del esquemático (A a D) y por qué pasamos de una a otra, el PMV y la comparación entre la versión de protoboard y la versión industrial.</p>
-      <table><thead><tr><th>Aspecto</th><th>Proyecto 4</th><th>Proyecto 5</th></tr></thead><tbody>
-        <tr><td>Montaje</td><td>Principalmente THT</td><td>20 SMD + 6 THT</td></tr>
-        <tr><td>Fabricación</td><td>Fresado CNC</td><td>Industrial (JLCPCB)</td></tr>
-        <tr><td>Salida de 3,3 V</td><td>3,19 V (medido 3,1 V)</td><td>3,31 V teórico</td></tr>
-        <tr><td>Protección del regulador</td><td>Pendiente</td><td>Diodo D5</td></tr>
+      <p>El póster final cuenta todo el recorrido con el ciclo de Lean Startup: el problema, a partir de 15 personas entrevistadas o encuestadas; las cuatro versiones del esquemático (A a D) y por qué pasamos de una a otra; el PMV fabricado y la comparación entre la versión del Proyecto 4 y la industrial del Proyecto 5.</p>
+      <p><strong>Cumplimiento de los requerimientos del diseño final:</strong></p>
+      <table><thead><tr><th>Requerimiento</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>
+        <tr><td>Salidas de 3,3 / 5 / 9 V con ±5 %</td><td>3,31 V · 5,04 V · 9,08 V</td><td class="ok">Cumple</td></tr>
+        <tr><td>Portátil, junto a la protoboard</td><td>Placa de 60 × 45 mm que se acopla a la protoboard</td><td class="ok">Cumple</td></tr>
+        <tr><td>Un solo voltaje a la vez</td><td>Selección con jumpers</td><td class="ok">Cumple</td></tr>
+        <tr><td>LED seguro (≤ 20 mA)</td><td>≈ 9 mA con 1 kΩ</td><td class="ok">Cumple</td></tr>
+        <tr><td>Protección y verificación</td><td>Diodo D5 y puntos VIN, VOUT y GND</td><td class="ok">Cumple</td></tr>
+        <tr><td>PCB fabricable</td><td>ERC y DRC sin errores; JLCPCB aceptó todos los archivos</td><td class="ok">Cumple</td></tr>
+        <tr><td>Bajo costo (≤ USD 20)</td><td>USD 73,14</td><td class="no">No cumple</td></tr>
       </tbody></table>
+      <p>El diseño final cumplió todos los requerimientos técnicos. El único que no se cumplió fue el precio: la cotización de USD 73,14 superó por mucho el límite de USD 20, sobre todo por los costos de configuración del ensamblaje industrial.</p>
       <dl class="oma"><dt>Objetivo</dt><dd>Sintetizar en un póster el recorrido de los proyectos 4 y 5.</dd><dt>Meta</dt><dd>Explicar con el ciclo de Lean Startup por qué el diseño evolucionó de la versión A a la D.</dd><dt>Actividades</dt><dd>Selección de evidencias, tabla de decisiones, comparación P4 → P5 y diseño gráfico.</dd><dt class="me">Mi aporte</dt><dd class="me">Diseño del póster.</dd></dl>
       <div class="chips"><span>Lean Startup</span><span>Póster académico</span><span>Comunicación técnica</span></div>
       <div class="links"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Póster (PDF)</a></div>
