@@ -34,16 +34,18 @@ Vout = 1,25 V · (1 + R2 / R1) + Iadj · R2
 | JP2 (5 V) | 100 Ω + 620 Ω = 720 Ω | 5,04 V |
 | JP3 (3,3 V) | 39 Ω + 330 Ω = 369 Ω | 3,19 V |
 
-## Resultados
+## Resultados: dónde se midió cada valor
 
-| Salida | Calculado | Medido | ¿Cumple ±5 %? |
-|---|---:|---:|---|
-| 3,3 V | 3,19 V | 3,1 V | ❌ −6 % |
-| 5 V | 5,04 V | 5,0 V | ✅ |
-| 9 V | 9,08 V | 8,9 V | ✅ |
-| Directa | 11,3 V | 11,3 V | ✅ (≥ 11 V) |
+Mediciones con multímetro UT61E+. Tolerancia de ±5 % respecto al valor nominal (3,3 V → mínimo 3,135 V).
 
-**Diagnóstico:** la salida de 3,3 V quedó por debajo del mínimo (3,135 V). Cambiando 39 Ω por 62 Ω, R2 = 392 Ω y la salida calculada sube a **3,31 V**. También se cambió la resistencia de los LED de 360 Ω a 1 kΩ, con lo que su corriente baja de unos 26 mA a unos 9 mA.
+| Salida | Calculado | Protoboard | PCB fresada |
+|---|---:|---:|---:|
+| 3,3 V | 3,19 V | 3,1 V (−6,1 %) ❌ | 3,2 V (−3,0 %) ✅ |
+| 5 V | 5,04 V | 5,0 V ✅ | 4,9 V (−2,0 %) ✅ |
+| 9 V | 9,08 V | 8,9 V (−1,1 %) ✅ | 9,0 V ✅ |
+| Directa | ≈ 11,3 V | 11,3 V ✅ | No medida |
+
+**Diagnóstico:** en protoboard la salida de 3,3 V quedó por debajo del mínimo. En la PCB fresada midió 3,2 V, dentro de tolerancia pero con poco margen, porque la red 39 Ω + 330 Ω da en teoría solo 3,19 V. Por eso en el Proyecto 5 se cambió a 62 Ω + 330 Ω (3,31 V **teórico**, porque esa placa no se fabricó). También se cambió la resistencia de los LED de 360 Ω a 1 kΩ, con lo que su corriente baja de unos 26 mA a unos 9 mA.
 
 ## Lo que aprendí
 

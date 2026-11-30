@@ -16,7 +16,7 @@ El póster cuenta el recorrido completo con el ciclo de Lean Startup (ideas → 
 
 | Requerimiento | Resultado | Estado |
 |---|---|---|
-| Salidas de 3,3 / 5 / 9 V con ±5 % | 3,31 V · 5,04 V · 9,08 V | ✅ Cumple |
+| Salidas de 3,3 / 5 / 9 V con ±5 % | PCB fresada (P4): 3,2 · 4,9 · 9,0 V medidos. Diseño industrial (P5): 3,31 V teórico | ✅ Cumple |
 | Portátil, junto a la protoboard | Placa de 60 × 45 mm | ✅ Cumple |
 | Un solo voltaje a la vez | Selección con jumpers | ✅ Cumple |
 | LED seguro (≤ 20 mA) | ≈ 9 mA con 1 kΩ | ✅ Cumple |
@@ -24,6 +24,6 @@ El póster cuenta el recorrido completo con el ciclo de Lean Startup (ideas → 
 | PCB fabricable | ERC y DRC sin errores; archivos aceptados por JLCPCB | ✅ Cumple |
 | Bajo costo (≤ USD 20) | USD 73,14 | ❌ No cumple |
 
-El diseño final cumplió todos los requerimientos técnicos. El único que no se cumplió fue el precio: la cotización de USD 73,14 superó por mucho el límite de USD 20.
+El diseño final cumplió todos los requerimientos técnicos. El único que no se cumplió fue el precio: la cotización de USD 73,14 superó por mucho el límite de USD 20. La placa industrial no se fabricó, así que sus 3,31 V siguen siendo un valor teórico.
 
 ![Póster](p6-poster.jpg)

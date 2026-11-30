@@ -133,6 +133,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
 .card h3{font-size:19px;margin-bottom:6px}.card p{margin:0 0 8px;font-size:15px}
 .card .ev{font-size:14px;color:var(--mute)}.card .ev a{color:var(--cu-ink);font-weight:600}
 .card.mine{border:2px solid var(--cu)}
+.ev3 .card p{font-size:15px}
 .card small{display:block;color:var(--cu-ink);font-weight:600;margin-bottom:4px;font-size:13px}
 .quote{margin:18px 0 0;padding:16px 18px;border-left:4px solid var(--cu);background:var(--soft);border-radius:0 10px 10px 0;max-width:80ch}
 .alt{background:var(--soft)}
@@ -208,8 +209,9 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
       <li><time>10 de octubre</time><b>Problema definido</b><p>Faltan fuentes cuando varios grupos comparten el laboratorio, y en casa no hay con qué terminar las prácticas.</p></li>
       <li><time>21 de octubre</time><b>Versiones A y B del esquema</b><p>A: LM317 con DIP de 6 posiciones, descartada por tamaño y porque permitía activar dos voltajes a la vez. B: de 3 a 24 V, descartada por el costo del adaptador y el calor del LM317.</p></li>
       <li><time>3 y 4 de noviembre</time><b>Simulación, protoboard y primeras PCB</b><p>Simulación en Multisim, montaje y primera medición. PCB versiones 1 y 2, cambio a jumpers, plano de tierra y LED con 1 kΩ.</p></li>
-      <li><time>9 de noviembre</time><b>Versión C: PMV del Proyecto 4</b><p>Esquemático y PCB finales de una cara. La salida de 3,3 V midió 3,1 V (−6 %): primer requisito que no se cumplió, quedó registrado y diagnosticado.</p></li>
-      <li><time>26 de noviembre</time><b>Versión D: diseño industrial del Proyecto 5</b><p>3,3 V corregido a 3,31 V teórico, diodo D5, puntos de prueba y montaje SMD. ERC y DRC sin errores, y archivos aceptados por JLCPCB.</p></li>
+      <li><time>9 de noviembre</time><b>Versión C: PMV del Proyecto 4</b><p>Esquemático y PCB finales de una cara. En protoboard, la salida de 3,3 V midió 3,1 V (−6 %): primer requisito que no se cumplió, quedó registrado y diagnosticado.</p></li>
+      <li><time>Después del Informe 4</time><b>PCB fresada y montada</b><p>Fresamos la PCB en CNC y la montamos. Mediciones en la placa: 3,2 V, 4,9 V y 9,0 V, las tres dentro de ±5 %.</p></li>
+      <li><time>26 de noviembre</time><b>Versión D: diseño industrial del Proyecto 5</b><p>3,3 V corregido a 3,31 V <b style="display:inline;font-size:inherit">teórico</b> (esta placa no se fabricó), diodo D5, puntos de prueba y montaje SMD. ERC y DRC sin errores, y archivos aceptados por JLCPCB. La cotización (USD 73,14) no cumplió el presupuesto de USD 20.</p></li>
     </ol>
   </div>
 </div></section>
@@ -302,13 +304,14 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
       <div class="tag"><i>4</i>Proyecto 4 · Producto mínimo viable</div>
       <h3>Del concepto al PMV</h3>
       <p>Llevamos el concepto a un producto mínimo viable: esquemático y PCB en KiCad, simulación en Multisim, montaje en protoboard, carcasa impresa en 3D y medición con un multímetro UT61E+. La placa pasó por cinco versiones hasta quedar compacta y con todas las pistas en una sola cara.</p>
-      <table><thead><tr><th>Salida</th><th class="n">Calculado</th><th class="n">Medido</th><th>±5 %</th></tr></thead><tbody>
-        <tr><td>3,3 V</td><td class="n">3,19 V</td><td class="n">3,1 V</td><td class="no">No cumple</td></tr>
-        <tr><td>5 V</td><td class="n">5,04 V</td><td class="n">5,0 V</td><td class="ok">Cumple</td></tr>
-        <tr><td>9 V</td><td class="n">9,08 V</td><td class="n">8,9 V</td><td class="ok">Cumple</td></tr>
-        <tr><td>Directa</td><td class="n">11,3 V</td><td class="n">11,3 V</td><td class="ok">≥ 11 V</td></tr>
-      </tbody></table>
-      <p>La salida de 3,3 V quedó fuera de tolerancia. La causa estaba en la red de ajuste del LM317 (39 Ω + 330 Ω), y el cálculo mostró que con 62 Ω + 330 Ω sube a 3,31 V. También bajamos la corriente de los LED de unos 26 mA a 9 mA cambiando su resistencia de 360 Ω a 1 kΩ.</p>
+      <p><strong>Dónde se midió cada valor.</strong> Todas las mediciones son con el multímetro UT61E+, y la tolerancia es ±5 % respecto al valor nominal.</p>
+      <div class="scroll"><table><thead><tr><th>Salida</th><th class="n">Calculado</th><th class="n">Protoboard</th><th class="n">PCB fresada</th></tr></thead><tbody>
+        <tr><td>3,3 V</td><td class="n">3,19 V</td><td class="n">3,1 V <span class="no">−6,1 %</span></td><td class="n">3,2 V <span class="ok">−3,0 %</span></td></tr>
+        <tr><td>5 V</td><td class="n">5,04 V</td><td class="n">5,0 V <span class="ok">0 %</span></td><td class="n">4,9 V <span class="ok">−2,0 %</span></td></tr>
+        <tr><td>9 V</td><td class="n">9,08 V</td><td class="n">8,9 V <span class="ok">−1,1 %</span></td><td class="n">9,0 V <span class="ok">0 %</span></td></tr>
+        <tr><td>Directa</td><td class="n">≈ 11,3 V</td><td class="n">11,3 V <span class="ok">≥ 11 V</span></td><td class="n">No medida</td></tr>
+      </tbody></table></div>
+      <p>En protoboard, la salida de 3,3 V quedó fuera de tolerancia (3,1 V). En la PCB fresada y montada midió 3,2 V, dentro de ±5 %, pero con poco margen sobre el mínimo de 3,135 V, porque la red de ajuste (39 Ω + 330 Ω) da en teoría solo 3,19 V. Por eso en el Proyecto 5 se cambió a 62 Ω + 330 Ω, que da 3,31 V en teoría. También bajamos la corriente de los LED de unos 26 mA a 9 mA, cambiando su resistencia de 360 Ω a 1 kΩ.</p>
       <dl class="oma"><dt>Objetivo</dt><dd>Convertir el concepto en un producto mínimo viable que se pueda fabricar y medir.</dd><dt>Meta</dt><dd>Salidas de 3,3, 5 y 9 V dentro de ±5 %, salida directa ≥ 11 V y PCB de una cara fabricable en CNC.</dd><dt>Actividades</dt><dd>Cinco versiones de PCB entre el 3 y el 9 de noviembre, simulación, montaje en protoboard, medición con UT61E+ y carcasa 3D.</dd><dt class="me">Mi aporte</dt><dd class="me">Bitácora del proyecto y registro de los aspectos por mejorar (salida de 3,3 V fuera de tolerancia, corriente de los LED), que pasaron a la lista de cambios del Proyecto 5.</dd></dl>
       <div class="chips"><span>KiCad</span><span>Multisim</span><span>Diseño PCB una cara</span><span>Fresado CNC</span><span>Impresión 3D</span><span>Medición</span></div>
       <div class="links"><a href="proyectos/04-pmv-fuente-protoboard/Informe_Proyecto_4.pdf">Informe (PDF)</a><a href="proyectos/04-pmv-fuente-protoboard/">Ficha del proyecto</a></div>
@@ -350,7 +353,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
       <p>El póster final cuenta todo el recorrido con el ciclo de Lean Startup: el problema, a partir de 15 personas entrevistadas o encuestadas; las cuatro versiones del esquemático (A a D) y por qué pasamos de una a otra; el PMV fabricado y la comparación entre la versión del Proyecto 4 y la industrial del Proyecto 5.</p>
       <p><strong>Cumplimiento de los requerimientos del diseño final:</strong></p>
       <table><thead><tr><th>Requerimiento</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>
-        <tr><td>Salidas de 3,3 / 5 / 9 V con ±5 %</td><td>3,31 V · 5,04 V · 9,08 V</td><td class="ok">Cumple</td></tr>
+        <tr><td>Salidas de 3,3 / 5 / 9 V con ±5 %</td><td>Medido en la PCB fresada (P4): 3,2 · 4,9 · 9,0 V. Diseño industrial (P5): 3,3 V corregido a 3,31 V, valor teórico</td><td class="ok">Cumple</td></tr>
         <tr><td>Portátil, junto a la protoboard</td><td>Placa de 60 × 45 mm que se acopla a la protoboard</td><td class="ok">Cumple</td></tr>
         <tr><td>Un solo voltaje a la vez</td><td>Selección con jumpers</td><td class="ok">Cumple</td></tr>
         <tr><td>LED seguro (≤ 20 mA)</td><td>≈ 9 mA con 1 kΩ</td><td class="ok">Cumple</td></tr>
@@ -358,7 +361,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <tr><td>PCB fabricable</td><td>ERC y DRC sin errores; JLCPCB aceptó todos los archivos</td><td class="ok">Cumple</td></tr>
         <tr><td>Bajo costo (≤ USD 20)</td><td>USD 73,14</td><td class="no">No cumple</td></tr>
       </tbody></table>
-      <p>El diseño final cumplió todos los requerimientos técnicos. El único que no se cumplió fue el precio: la cotización de USD 73,14 superó por mucho el límite de USD 20, sobre todo por los costos de configuración del ensamblaje industrial.</p>
+      <p>El diseño final cumplió todos los requerimientos técnicos. El único que no se cumplió fue el precio: la cotización de USD 73,14 superó por mucho el límite de USD 20, sobre todo por los costos de configuración del ensamblaje industrial. La placa industrial no se fabricó, así que sus 3,31 V siguen siendo un valor teórico por verificar.</p>
       <dl class="oma"><dt>Objetivo</dt><dd>Sintetizar en un póster el recorrido de los proyectos 4 y 5.</dd><dt>Meta</dt><dd>Explicar con el ciclo de Lean Startup por qué el diseño evolucionó de la versión A a la D.</dd><dt>Actividades</dt><dd>Selección de evidencias, tabla de decisiones, comparación P4 → P5 y diseño gráfico.</dd><dt class="me">Mi aporte</dt><dd class="me">Diseño del póster.</dd></dl>
       <div class="chips"><span>Lean Startup</span><span>Póster académico</span><span>Comunicación técnica</span></div>
       <div class="links"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Póster (PDF)</a></div>
@@ -374,6 +377,13 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
     <div class="card mine"><h3>Documentación</h3><p>Redacté la bitácora de decisiones y participé en la elaboración de los informes y documentos de cada entrega.</p><p class="ev">Evidencia: informes de los proyectos <a href="#p1">1</a>, <a href="#p2">2</a>, <a href="#p4">4</a> y <a href="#p5">5</a>.</p></div>
     <div class="card mine"><h3>Diseño de los pósteres</h3><p>Diseñé los pósteres que resumen el trabajo del equipo: la exploración con usuarios y la síntesis del recorrido completo.</p><p class="ev">Evidencia: pósteres de los proyectos <a href="#p3">3</a> y <a href="#p6">6</a>.</p></div>
     <div class="card mine"><h3>Registro de mejoras</h3><p>Anotaba cada aspecto que había que mejorar después de las pruebas y revisiones. Esa lista es la que se ve resuelta en el Proyecto 5:</p><p class="ev">3,3 V fuera de tolerancia → 62 + 330 Ω · LED a 26 mA → 1 kΩ, 9 mA · regulador sin protección → diodo D5 · puntos de prueba incompletos → VIN, VOUT y GND.</p></div>
+  </div>
+  <h3 style="font-size:24px;margin:34px 0 6px">Evidencia verificable de mi trabajo</h3>
+  <p class="note" style="margin:0 0 16px">Cada enlace abre el documento en la página exacta.</p>
+  <div class="cards ev3">
+    <div class="card"><small>Entrada de bitácora · Informe 2, pág. 6</small><h3>Voltaje máximo y lista de voltajes</h3><p>Registré la discusión del voltaje máximo y la comparación de 30 V frente a 12 V (Tabla 5).</p><p><b>Decisión que ayudó a tomar:</b> fijar el máximo en 12 V por el costo del adaptador y el calor del LM317, y quedarnos con 3,3, 5 y 9 V más la salida directa, descartando 1,5 V.</p><p class="ev"><a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf#page=6">Abrir la entrada (pág. 6)</a> · <a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf#page=11">Tabla de roles (pág. 11)</a></p></div>
+    <div class="card"><small>Revisión del esquemático · Informe 2, Anexo C, págs. 13 y 14</small><h3>Versiones A y B del 21 de octubre</h3><p>La versión A usaba un DIP de 6 posiciones con 12 resistencias; la B iba de 3 a 24 V con un DIP de 7 posiciones.</p><p><b>Decisión que ayudó a tomar:</b> cambiar el DIP por jumpers, para que solo un voltaje pudiera estar activo a la vez, y limitar la entrada a 12 V.</p><p class="ev"><a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf#page=13">Abrir la revisión (pág. 13)</a> · <a href="proyectos/04-pmv-fuente-protoboard/Informe_Proyecto_4.pdf#page=7">Esquemático con jumpers (Informe 4, pág. 7)</a></p></div>
+    <div class="card"><small>Sección del póster · Proyecto 6, sección 2</small><h3>Tabla de decisiones A → D</h3><p>Diseñé la sección "Del diseño en simulación al esquemático final", que pone en una sola tabla qué requerimiento estaba en juego en cada versión y qué se decidió.</p><p><b>Decisión que ayudó a tomar:</b> justificar ante el equipo y el ingeniero el paso a la versión D: 62 + 330 Ω para el 3,3 V, diodo D5 y puntos de prueba.</p><p class="ev"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Abrir el póster (sección 2)</a></p></div>
   </div>
   <p class="quote">Lo que más aprendí de mi rol: un registro hecho el mismo día vale más que la memoria del equipo. En el Proyecto 2 tuvimos que reconstruir la bitácora; desde el Proyecto 4, anotar cada falla y cada corrección fue lo que nos permitió explicar por qué el diseño cambió de una versión a otra.</p>
 </div></section>
