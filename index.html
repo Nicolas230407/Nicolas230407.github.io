@@ -93,7 +93,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--cu)}
 .shot{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot.white{background:#fff}.shot.white img{object-fit:contain;padding:10px}
-.shot.poster{aspect-ratio:4/3}.shot.poster img{object-position:top}
+.shot.poster a{display:block}.shot.poster img{height:auto;aspect-ratio:4/3;object-position:top}
 .shot figcaption{font-size:13px;color:var(--mute);padding:8px 12px;background:var(--bg);border-top:1px solid var(--line)}
 .h240{height:240px}.h300{height:300px}
 .placeholder{aspect-ratio:16/10;border-radius:10px;background:var(--mask);display:grid;place-items:center;overflow:hidden}
@@ -346,6 +346,10 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
   <article class="proj" id="p6">
     <div class="media">
       <figure class="shot poster"><a href="assets/img/p6-poster-v3.jpg"><img src="assets/img/p6-poster-v3.jpg" alt="Póster: Diseño de fuente variable portátil, síntesis de los proyectos 4 y 5"></a><figcaption>Toca la imagen para ver el póster completo</figcaption></figure>
+      <div class="duo">
+        <figure class="shot poster"><a href="proyectos/06-poster-sintesis/versiones/Poster_P6_version1_17nov.pdf"><img src="assets/img/p6-poster-version1.jpg" alt="Primera versión del póster del Proyecto 6, 17 de noviembre"></a><figcaption>Versión 1 · 17 nov</figcaption></figure>
+        <figure class="shot poster"><a href="proyectos/06-poster-sintesis/versiones/Poster_P6_version4_26nov.pdf"><img src="assets/img/p6-poster-version4.jpg" alt="Versión antepenúltima del póster del Proyecto 6, 26 de noviembre"></a><figcaption>Versión antepenúltima · 26 nov</figcaption></figure>
+      </div>
     </div>
     <div>
       <div class="tag"><i>6</i>Proyecto 6 · Póster de síntesis</div>
@@ -362,9 +366,15 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
         <tr><td>Bajo costo (≤ USD 20)</td><td>USD 73,14</td><td class="no">No cumple</td></tr>
       </tbody></table>
       <p>El diseño final cumplió todos los requerimientos técnicos. El único que no se cumplió fue el precio: la cotización de USD 73,14 superó por mucho el límite de USD 20, sobre todo por los costos de configuración del ensamblaje industrial. La placa industrial no se fabricó, así que sus 3,31 V siguen siendo un valor teórico por verificar.</p>
+      <p><strong>Cómo evolucionó el póster que diseñé:</strong></p>
+      <table class="stack"><thead><tr><th>Versión</th><th>Qué tenía</th><th>Qué cambió después</th></tr></thead><tbody>
+        <tr><td>1 · 17 nov</td><td>"Fuente variable para protoboard": problema, solución, decisiones de ingeniería, iteraciones de la PCB y una tabla de mediciones aún vacía.</td><td>Se reorganizó con el ciclo de Lean Startup y una tabla de decisiones A → D, para mostrar por qué cambió el diseño.</td></tr>
+        <tr><td>Antepenúltima · 26 nov</td><td>Nueva estructura con el ciclo de Lean Startup, la tabla A → D y la comparación entre el Proyecto 4 y el Proyecto 5.</td><td>Se agregaron las mediciones del Proyecto 4 y se aclaró que el diseño no cumplió el precio.</td></tr>
+        <tr><td>Final · 29 nov</td><td>Mediciones del PMV, requerimientos técnicos cumplidos y precio de USD 73,14 frente al límite de USD 20.</td><td>Versión entregada.</td></tr>
+      </tbody></table>
       <dl class="oma"><dt>Objetivo</dt><dd>Sintetizar en un póster el recorrido de los proyectos 4 y 5.</dd><dt>Meta</dt><dd>Explicar con el ciclo de Lean Startup por qué el diseño evolucionó de la versión A a la D.</dd><dt>Actividades</dt><dd>Selección de evidencias, tabla de decisiones, comparación P4 → P5 y diseño gráfico.</dd><dt class="me">Mi aporte</dt><dd class="me">Diseño del póster.</dd></dl>
       <div class="chips"><span>Lean Startup</span><span>Póster académico</span><span>Comunicación técnica</span></div>
-      <div class="links"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Póster (PDF)</a></div>
+      <div class="links"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Póster final (PDF)</a><a href="proyectos/06-poster-sintesis/versiones/Poster_P6_version1_17nov.pdf">Versión 1 (PDF)</a><a href="proyectos/06-poster-sintesis/versiones/Poster_P6_version4_26nov.pdf">Versión antepenúltima (PDF)</a></div>
     </div>
   </article>
 </div></section>
@@ -383,7 +393,7 @@ footer{background:var(--mask2);color:#9fb8ab;font-size:13px;padding:18px max(5vw
   <div class="cards ev3">
     <div class="card"><small>Entrada de bitácora · Informe 2, pág. 6</small><h3>Voltaje máximo y lista de voltajes</h3><p>Registré la discusión del voltaje máximo y la comparación de 30 V frente a 12 V (Tabla 5).</p><p><b>Decisión que ayudó a tomar:</b> fijar el máximo en 12 V por el costo del adaptador y el calor del LM317, y quedarnos con 3,3, 5 y 9 V más la salida directa, descartando 1,5 V.</p><p class="ev"><a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf#page=6">Abrir la entrada (pág. 6)</a> · <a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf#page=11">Tabla de roles (pág. 11)</a></p></div>
     <div class="card"><small>Revisión del esquemático · Informe 2, Anexo C, págs. 13 y 14</small><h3>Versiones A y B del 21 de octubre</h3><p>La versión A usaba un DIP de 6 posiciones con 12 resistencias; la B iba de 3 a 24 V con un DIP de 7 posiciones.</p><p><b>Decisión que ayudó a tomar:</b> cambiar el DIP por jumpers, para que solo un voltaje pudiera estar activo a la vez, y limitar la entrada a 12 V.</p><p class="ev"><a href="proyectos/02-concepcion-fuente/Informe_Proyecto_2.pdf#page=13">Abrir la revisión (pág. 13)</a> · <a href="proyectos/04-pmv-fuente-protoboard/Informe_Proyecto_4.pdf#page=7">Esquemático con jumpers (Informe 4, pág. 7)</a></p></div>
-    <div class="card"><small>Sección del póster · Proyecto 6, sección 2</small><h3>Tabla de decisiones A → D</h3><p>Diseñé la sección "Del diseño en simulación al esquemático final", que pone en una sola tabla qué requerimiento estaba en juego en cada versión y qué se decidió.</p><p><b>Decisión que ayudó a tomar:</b> justificar ante el equipo y el ingeniero el paso a la versión D: 62 + 330 Ω para el 3,3 V, diodo D5 y puntos de prueba.</p><p class="ev"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Abrir el póster (sección 2)</a></p></div>
+    <div class="card"><small>Sección del póster · Proyecto 6, sección 2</small><h3>Tabla de decisiones A → D</h3><p>Diseñé la sección "Del diseño en simulación al esquemático final", que pone en una sola tabla qué requerimiento estaba en juego en cada versión y qué se decidió.</p><p><b>Decisión que ayudó a tomar:</b> justificar ante el equipo y el ingeniero el paso a la versión D: 62 + 330 Ω para el 3,3 V, diodo D5 y puntos de prueba.</p><p class="ev"><a href="proyectos/06-poster-sintesis/Poster_Proyecto_6.pdf">Póster final (sección 2)</a> · <a href="proyectos/06-poster-sintesis/versiones/Poster_P6_version1_17nov.pdf">versión 1</a> · <a href="proyectos/06-poster-sintesis/versiones/Poster_P6_version4_26nov.pdf">versión antepenúltima</a></p></div>
   </div>
   <p class="quote">Lo que más aprendí de mi rol: un registro hecho el mismo día vale más que la memoria del equipo. En el Proyecto 2 tuvimos que reconstruir la bitácora; desde el Proyecto 4, anotar cada falla y cada corrección fue lo que nos permitió explicar por qué el diseño cambió de una versión a otra.</p>
 </div></section>

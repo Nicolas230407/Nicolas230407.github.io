@@ -3,7 +3,15 @@
 **Síntesis de los proyectos 4 y 5** · Análoga III · Universidad Surcolombiana · 2026-B
 **Equipo:** Valentina Triviño Jaimes, Santiago Gómez Gómez, Carlos Julio Bonilla Vargas, Nicolas Cortes Parra, Juan David Hernández Londoño
 
-📄 [Póster (PDF)](Poster_Proyecto_6.pdf)
+📄 [Póster final (PDF)](Poster_Proyecto_6.pdf)
+
+## Versiones del póster que diseñé
+
+| Versión | Archivo | Qué cambió después |
+|---|---|---|
+| 1 · 17 de noviembre | [PDF](versiones/Poster_P6_version1_17nov.pdf) | Se reorganizó con el ciclo de Lean Startup y una tabla de decisiones A → D |
+| Antepenúltima · 26 de noviembre | [PDF](versiones/Poster_P6_version4_26nov.pdf) | Se agregaron las mediciones del Proyecto 4 y se aclaró que no se cumplió el precio |
+| Final · 29 de noviembre | [PDF](Poster_Proyecto_6.pdf) | Versión entregada |
 
 El póster cuenta el recorrido completo con el ciclo de Lean Startup (ideas → crear → producto → medir → datos → aprender):
 
